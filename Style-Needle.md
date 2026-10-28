@@ -35,8 +35,8 @@ To use this style, set `style: needle` (or pick **Needle** in the editor's **Sty
 - `severity` draws the coloured scale; there is no separate arc fill.
 - `min` and `max` set the two ends of the scale.
 - `target` draws a triangle marker on the scale.
-- `columns` sets how many gauges sit in a row; by default up to three.
+- `columns` sets how many gauges sit in a row; by default as many as fit the card's width.
 
-Layout: tiles, three to a row. Every option is described on the [Options](Options) page.
+Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Ring](Style-Ring) · Next: [Arc](Style-Arc) · [All styles](Styles)

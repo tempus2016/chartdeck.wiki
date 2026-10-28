@@ -34,11 +34,11 @@ To use this style, set `style: ring` (or pick **Ring** in the editor's **Style**
 
 ## Options that matter here
 
-- `columns` sets how many rings sit in a row. By default there are up to three per row.
+- `columns` sets how many rings sit in a row. By default as many as fit the card's width; `columns` fixes the number per row.
 - `decimals` and `unit` change what is printed in the centre; the value text shrinks to fit.
 - `show.icon: false` removes the icon above the value.
 - With a range that crosses zero, the ring is drawn from the zero point.
 
-Layout: tiles, three to a row. Every option is described on the [Options](Options) page.
+Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Tank](Style-Tank) · Next: [Needle](Style-Needle) · [All styles](Styles)

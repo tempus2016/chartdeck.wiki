@@ -38,10 +38,10 @@ To use this style, set `style: arc` (or pick **Arc** in the editor's **Style** s
 ## Options that matter here
 
 - Each entity can have its own `min`, `max` and `severity`, as in the example: temperature and humidity share a card but not a scale.
-- `columns` sets how many arcs sit in a row; by default up to three.
+- `columns` sets how many arcs sit in a row; by default as many as fit the card's width.
 - `decimals` controls the digits in the centre.
 - `target` draws a small marker on the arc.
 
-Layout: tiles, three to a row. Every option is described on the [Options](Options) page.
+Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Needle](Style-Needle) · [All styles](Styles)

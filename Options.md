@@ -122,8 +122,8 @@ sort: descending
 ### `columns`
 
 How many entities sit side by side. Bar, thin and segmented are lists, so the default is
-one column. Tank defaults to four to a row and ring, needle and arc to three, never more
-than the number of entities.
+one column. Tank, ring, needle and arc sit as many to a row as fit the card's width;
+`columns` fixes the number per row.
 
 ```yaml
 columns: 2
