@@ -6,6 +6,15 @@ The order things are planned in. Every chart type and feature below has its own 
 
 Classic, thin, segmented and vertical bars; ring, half circle with needle, and three-quarter arc. Visual editor for every option, colour bands, limits from entities, light and dark themes, tap actions.
 
+## 1.0.x — Bar and gauge improvements
+
+- [Value from an attribute](https://github.com/tempus2016/chartdeck/issues/53)
+- [Colour band thresholds from an entity](https://github.com/tempus2016/chartdeck/issues/54)
+- [Icon follows the colour band](https://github.com/tempus2016/chartdeck/issues/55)
+- [Fill the entity list from a label, area or device class](https://github.com/tempus2016/chartdeck/issues/56)
+
+<a href="https://github.com/tempus2016/chartdeck/issues/53"><img src="images/roadmap/attribute.png" alt="Value from an attribute concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/54"><img src="images/roadmap/band-entity.png" alt="Colour band thresholds from an entity concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/55"><img src="images/roadmap/icon-band.png" alt="Icon follows the colour band concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/56"><img src="images/roadmap/entity-list.png" alt="Fill the entity list from a label, area or device class concept" width="300"></a>
+
 ## 1.1 — History charts
 
 - [Line chart](https://github.com/tempus2016/chartdeck/issues/9)
@@ -15,8 +24,13 @@ Classic, thin, segmented and vertical bars; ring, half circle with needle, and t
 - [Range area (min/max band)](https://github.com/tempus2016/chartdeck/issues/13)
 - [Sparklines](https://github.com/tempus2016/chartdeck/issues/14)
 - [Hover tooltip with crosshair](https://github.com/tempus2016/chartdeck/issues/39)
+- [Axis labels and gridlines](https://github.com/tempus2016/chartdeck/issues/48)
+- [Group history by hour, day, week or month](https://github.com/tempus2016/chartdeck/issues/49)
+- [Chart period: today, this week, and previous/next](https://github.com/tempus2016/chartdeck/issues/50)
+- [Series order and line style](https://github.com/tempus2016/chartdeck/issues/51)
+- [Compact chart layout](https://github.com/tempus2016/chartdeck/issues/52)
 
-<a href="https://github.com/tempus2016/chartdeck/issues/9"><img src="images/roadmap/line.png" alt="Line chart concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/10"><img src="images/roadmap/area.png" alt="Area chart concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/11"><img src="images/roadmap/column.png" alt="Column chart concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/12"><img src="images/roadmap/combined.png" alt="Combined line, column and area concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/13"><img src="images/roadmap/range-area.png" alt="Range area (min/max band) concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/14"><img src="images/roadmap/sparklines.png" alt="Sparklines concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/39"><img src="images/roadmap/tooltip.png" alt="Hover tooltip with crosshair concept" width="300"></a>
+<a href="https://github.com/tempus2016/chartdeck/issues/9"><img src="images/roadmap/line.png" alt="Line chart concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/10"><img src="images/roadmap/area.png" alt="Area chart concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/11"><img src="images/roadmap/column.png" alt="Column chart concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/12"><img src="images/roadmap/combined.png" alt="Combined line, column and area concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/13"><img src="images/roadmap/range-area.png" alt="Range area (min/max band) concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/14"><img src="images/roadmap/sparklines.png" alt="Sparklines concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/39"><img src="images/roadmap/tooltip.png" alt="Hover tooltip with crosshair concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/48"><img src="images/roadmap/axes-gridlines.png" alt="Axis labels and gridlines concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/49"><img src="images/roadmap/grouping.png" alt="Group history by hour, day, week or month concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/50"><img src="images/roadmap/period.png" alt="Chart period: today, this week, and previous/next concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/51"><img src="images/roadmap/series-style.png" alt="Series order and line style concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/52"><img src="images/roadmap/compact.png" alt="Compact chart layout concept" width="300"></a>
 
 ## 1.2 — Sharing out a total
 
@@ -44,8 +58,11 @@ Classic, thin, segmented and vertical bars; ring, half circle with needle, and t
 - [Annotations and threshold lines](https://github.com/tempus2016/chartdeck/issues/41)
 - [Data labels](https://github.com/tempus2016/chartdeck/issues/42)
 - [Synced charts](https://github.com/tempus2016/chartdeck/issues/43)
+- [Minimum, maximum and average on the chart](https://github.com/tempus2016/chartdeck/issues/57)
+- [Logarithmic scale](https://github.com/tempus2016/chartdeck/issues/58)
+- [Climate chart: temperature against set point](https://github.com/tempus2016/chartdeck/issues/59)
 
-<a href="https://github.com/tempus2016/chartdeck/issues/25"><img src="images/roadmap/state-timeline.png" alt="State timeline concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/40"><img src="images/roadmap/zoom-brush.png" alt="Zoom, pan and overview brush concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/41"><img src="images/roadmap/annotations.png" alt="Annotations and threshold lines concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/42"><img src="images/roadmap/data-labels.png" alt="Data labels concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/43"><img src="images/roadmap/synced.png" alt="Synced charts concept" width="300"></a>
+<a href="https://github.com/tempus2016/chartdeck/issues/25"><img src="images/roadmap/state-timeline.png" alt="State timeline concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/40"><img src="images/roadmap/zoom-brush.png" alt="Zoom, pan and overview brush concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/41"><img src="images/roadmap/annotations.png" alt="Annotations and threshold lines concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/42"><img src="images/roadmap/data-labels.png" alt="Data labels concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/43"><img src="images/roadmap/synced.png" alt="Synced charts concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/57"><img src="images/roadmap/extrema.png" alt="Minimum, maximum and average on the chart concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/58"><img src="images/roadmap/log-scale.png" alt="Logarithmic scale concept" width="300"></a> <a href="https://github.com/tempus2016/chartdeck/issues/59"><img src="images/roadmap/climate.png" alt="Climate chart: temperature against set point concept" width="300"></a>
 
 ## 1.5 — Comparing values
 
