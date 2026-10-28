@@ -97,7 +97,7 @@ Switches for what each entity displays. All are on except `legend`.
 | Key | Default | Effect |
 | --- | --- | --- |
 | `show.name` | `true` | The entity's name |
-| `show.value` | `true` | The value, with its unit |
+| `show.value` | `true` | The value, with its unit (an unavailable sensor still shows its status) |
 | `show.icon` | `true` | The icon |
 | `show.target` | `true` | The target marker, when a `target` is set |
 | `show.legend` | `false` | A key under the card listing the colour bands (see [Colour bands](Colour-Bands)) |
@@ -122,9 +122,14 @@ sort: descending
 
 ### `columns`
 
-How many entities sit side by side. Bar, thin and segmented are lists, so the default is
-one column. Tank, ring, needle and arc sit as many to a row as fit the card's width;
-`columns` fixes the number per row.
+How many entities sit side by side, at most. Bar, thin and segmented are lists, so the
+default is one column. Tank, ring, needle and arc sit as many to a row as fit the card's
+width; `columns` sets the number per row. (v1.0.1+)
+
+`columns` is a maximum: each style needs a minimum width per column (bars 160 px, thin 140,
+segmented 180, tank 80, ring and arc 128, needle 134), and when the card is too narrow for
+the number you set, it uses fewer columns rather than squeezing them. Gauges in a very
+narrow card scale down to fit.
 
 ```yaml
 columns: 2
@@ -153,7 +158,7 @@ just that one). An entity's own value wins.
 | `max` | number or entity | `100` | **Limits** → Maximum |
 | `target` | number or entity | none | **Limits** → Target |
 | `unit` | text | the entity's unit | **Display** → Unit |
-| `decimals` | whole number, 0–20 in YAML; the editor offers 0–6 | see below | **Display** → Decimals |
+| `decimals` | whole number, 0–20 | see below | **Display** → Decimals |
 | `severity` | list of bands | one band in the theme's primary colour | **Colours** |
 | `tap_action` | action | `more-info` | **Actions** |
 | `hold_action` | action | `none` | **Actions** |
@@ -250,9 +255,12 @@ double_tap_action:
 ## Unavailable entities
 
 An entity that is unavailable, unknown or not a number draws an empty track with the text
-"Unavailable" (or Home Assistant's own wording for its state), and, when `sort` is `ascending` or `descending`, is moved to the end (with `none` it keeps its
-listed position). An
-entity id that does not exist reads "Entity not found".
+"Unavailable" (or Home Assistant's own wording for its state). When `sort` is `ascending` or
+`descending` it is moved to the end; with `none` it keeps its listed position. An entity id
+that does not exist reads "Entity not found" and shows a placeholder icon.
+
+The status text shows even when `show.value` is off, so an offline sensor never looks like an
+empty reading. (v1.0.1+)
 
 ## Placement
 

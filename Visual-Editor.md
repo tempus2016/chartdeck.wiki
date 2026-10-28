@@ -48,19 +48,18 @@ choosing it removes the `style` line from the YAML. See [Styles](Styles).
 
 A **Preset** drop-down (Battery (low is bad), Usage (high is bad), Temperature, None), then
 one row per band with **From**, **Colour** and an optional **Label**. **Add band** adds a row.
-Choosing **Custom…** as the colour reveals a **CSS colour** field. Editing a band by hand
+Choosing **Custom…** as the colour reveals a **CSS colour** field, filled in with the current colour; the band changes only when you type a new one. Editing a band by hand
 switches the preset to **Custom**. See [Colour bands](Colour-Bands).
 
 ## Display
 
 ![The Display section](images/editor-display.png)
 
-- **Show name**, **Show value**, **Show icon**, **Show target** and **Show legend**
-  toggles.
-- **Columns**: entities side by side.
+- **Show name**, **Show value**, **Show icon**, **Show target**, **Show legend** and
+  **Animate** switches, one per row. Click the switch or its label.
+- **Columns**: the most entities side by side; a narrow card uses fewer.
 - **Sort**: **As listed**, **Lowest first** or **Highest first**.
-- **Decimals** and **Unit**: for every entity that does not set its own.
-- **Animate**: draw-in and smooth changes.
+- **Decimals** (0–20) and **Unit**: for every entity that does not set its own.
 
 ## Actions
 
