@@ -21,9 +21,9 @@ A preview of the styles in 1.0.
 | Use the visual editor | [Visual editor](Visual-Editor) |
 | Change the colours | [Colour bands](Colour-Bands) |
 | Fix something that looks wrong | [Troubleshooting](Troubleshooting) |
-| Know what is coming | [Roadmap](Roadmap) |
+| Know what is coming | [Roadmap board](https://github.com/users/tempus2016/projects/5) |
 
 ## Status
 
-Version 1.0 covers the seven bar and gauge [styles](Styles). The [Roadmap](Roadmap) lists what
+Version 1.0 covers the seven bar and gauge [styles](Styles). The [roadmap board](https://github.com/users/tempus2016/projects/5) shows what
 follows and in what order.

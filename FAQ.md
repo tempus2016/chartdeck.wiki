@@ -17,4 +17,4 @@ the browser. History charts fetch past values once and then follow live updates.
 ## Can I ask for a chart type?
 
 Yes — use the [New chart type](https://github.com/tempus2016/chartdeck/issues/new?template=new_chart_type.yml)
-form. Votes on those issues help decide the order on the [Roadmap](Roadmap).
+form. Votes on those issues help decide the order on the [roadmap board](https://github.com/users/tempus2016/projects/5).

@@ -22,4 +22,4 @@
 
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
-- [Roadmap](Roadmap)
+- [Roadmap board](https://github.com/users/tempus2016/projects/5)

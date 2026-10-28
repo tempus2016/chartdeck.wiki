@@ -16,4 +16,4 @@ actions — so switching style is one change in the editor (or one `style:` line
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).
 
-History and analysis charts are on the [Roadmap](Roadmap).
+History and analysis charts are on the [roadmap board](https://github.com/users/tempus2016/projects/5).
