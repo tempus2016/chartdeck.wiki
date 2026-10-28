@@ -8,7 +8,7 @@ fetched from anywhere but your own Home Assistant.
 
 ![Bars, rings, a needle gauge and arcs drawn by Chartdeck](images/preview-v1.png)
 
-A preview of the first release's styles.
+A preview of the styles in 1.0.
 
 ## Start here
 
@@ -17,11 +17,13 @@ A preview of the first release's styles.
 | Install it | [Installation](Installation) |
 | Add my first card | [Quick start](Quick-Start) |
 | See every style | [Styles](Styles) |
+| Look up an option | [Options](Options) |
+| Use the visual editor | [Visual editor](Visual-Editor) |
 | Change the colours | [Colour bands](Colour-Bands) |
 | Fix something that looks wrong | [Troubleshooting](Troubleshooting) |
 | Know what is coming | [Roadmap](Roadmap) |
 
 ## Status
 
-Chartdeck is in early development. The first release covers the bar and gauge styles; the
-[Roadmap](Roadmap) lists what follows and in what order.
+Version 1.0 covers the seven bar and gauge [styles](Styles). The [Roadmap](Roadmap) lists what
+follows and in what order.

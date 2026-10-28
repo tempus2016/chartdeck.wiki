@@ -7,6 +7,15 @@
 **Using it**
 
 - [Styles](Styles)
+  - [Bar](Style-Bar)
+  - [Thin](Style-Thin)
+  - [Segmented](Style-Segmented)
+  - [Tank](Style-Tank)
+  - [Ring](Style-Ring)
+  - [Needle](Style-Needle)
+  - [Arc](Style-Arc)
+- [Options](Options)
+- [Visual editor](Visual-Editor)
 - [Colour bands](Colour-Bands)
 
 **Help**

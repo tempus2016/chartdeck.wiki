@@ -1,16 +1,19 @@
 # Styles
 
 Every style reads the same settings — entities, limits, colour bands, names, icons and tap
-actions — so switching style is one change in the editor.
+actions — so switching style is one change in the editor (or one `style:` line in YAML).
 
 | Style | Good for | Status |
 | --- | --- | --- |
-| Classic bar | Batteries, levels, anything 0–100 | First release |
-| Thin bar | Storage, compact lists | First release |
-| Segmented bar | Signal strength, fill levels | First release |
-| Vertical / tank | Tanks, bins, water butts | First release |
-| Ring | CPU, memory, disk | First release |
-| Half circle with needle | Power, speed | First release |
-| Three-quarter arc | Temperature, humidity, CO₂ | First release |
+| [Classic bar](Style-Bar) (`bar`) | Batteries, levels, anything 0–100 | 1.0 |
+| [Thin bar](Style-Thin) (`thin`) | Storage, compact lists | 1.0 |
+| [Segmented bar](Style-Segmented) (`segmented`) | Signal strength, fill levels | 1.0 |
+| [Vertical / tank](Style-Tank) (`tank`) | Tanks, bins, water butts | 1.0 |
+| [Ring](Style-Ring) (`ring`) | CPU, memory, disk | 1.0 |
+| [Half circle with needle](Style-Needle) (`needle`) | Power, speed | 1.0 |
+| [Three-quarter arc](Style-Arc) (`arc`) | Temperature, humidity, CO₂ | 1.0 |
+
+All the settings are on [Options](Options); the editor is walked through on
+[Visual editor](Visual-Editor).
 
 History and analysis charts are on the [Roadmap](Roadmap).
