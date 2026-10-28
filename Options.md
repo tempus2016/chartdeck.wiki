@@ -113,7 +113,8 @@ show:
 `none` keeps the order you listed. `ascending` and `descending` order the entities by how
 full each one is within its own `min` to `max`, which is the same proportion the bar draws.
 Entities with different units and ranges therefore sort the way they look. Ties keep their
-listed order, and entities that are unavailable always come last.
+listed order. With `ascending` or `descending`, entities that are unavailable are moved to the
+end; with `none` they keep their listed position.
 
 ```yaml
 sort: descending
@@ -152,7 +153,7 @@ just that one). An entity's own value wins.
 | `max` | number or entity | `100` | **Limits** → Maximum |
 | `target` | number or entity | none | **Limits** → Target |
 | `unit` | text | the entity's unit | **Display** → Unit |
-| `decimals` | whole number, 0 or more | see below | **Display** → Decimals |
+| `decimals` | whole number, 0–20 in YAML; the editor offers 0–6 | see below | **Display** → Decimals |
 | `severity` | list of bands | one band in the theme's primary colour | **Colours** |
 | `tap_action` | action | `more-info` | **Actions** |
 | `hold_action` | action | `none` | **Actions** |
@@ -249,7 +250,8 @@ double_tap_action:
 ## Unavailable entities
 
 An entity that is unavailable, unknown or not a number draws an empty track with the text
-"Unavailable" (or Home Assistant's own wording for its state), and is sorted last. An
+"Unavailable" (or Home Assistant's own wording for its state), and, when `sort` is `ascending` or `descending`, is moved to the end (with `none` it keeps its
+listed position). An
 entity id that does not exist reads "Entity not found".
 
 ## Placement
