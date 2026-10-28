@@ -72,6 +72,44 @@ severity:
     color: var(--accent-color)
 ```
 
+## Thresholds from an entity (v1.1.0+)
+
+A band's `from` can be another entity, the same way `min`, `max` and `target` can, so a
+threshold can live in an input number or be set by an automation. The colours and the legend
+follow it as it changes.
+
+```yaml
+severity:
+  - from: 0
+    color: red
+  - from: input_number.battery_warning
+    color: amber
+  - from: 70
+    color: green
+```
+
+In the editor, press a band's link button (**Start from an entity**) and pick the entity; the
+From box then shows its current value, greyed out. If the entity is unavailable or not a
+number, that band is left out until it has a value again.
+
+## Icons that follow the band (v1.1.0+)
+
+Give a band an `icon` to swap the icon while the value is in it, and turn on **Colour icons to
+match their band** (`color_icon: true`) to colour the icon with the band's colour.
+
+```yaml
+color_icon: true
+severity:
+  - from: 0
+    color: red
+    icon: mdi:battery-alert-variant-outline
+  - from: 20
+    color: amber
+  - from: 50
+    color: green
+    icon: mdi:battery
+```
+
 ## The legend
 
 Turn on **Show legend** (`show.legend: true`) to list the bands under the card. Each band is

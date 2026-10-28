@@ -58,6 +58,11 @@ Only `type` and `entities` are needed. Everything else has a default.
 | `sort` | `none`, `ascending`, `descending` | `none` | **Display** → Sort |
 | `columns` | whole number, 1 or more | see below | **Display** → Columns |
 | `animate` | true / false | `true` | **Display** → Animate |
+| `include` | rule | none | **Entities** → Also show every entity that matches |
+| `exclude` | rule | none | **Entities** → Leave out |
+| `hide_unavailable` | true / false | `false` | **Display** → Hide unavailable entities |
+| `limit` | whole number, 1 or more | no limit | **Display** → Show at most |
+| `color_icon` | true / false | `false` | **Colours** → Colour icons to match their band |
 
 ### `title`
 
@@ -145,6 +150,68 @@ reduced motion.
 animate: false
 ```
 
+### `include` and `exclude` (v1.1.0+)
+
+Fill the card from a rule instead of picking every entity, so new devices appear without
+editing the dashboard. Entities you list in `entities` come first; matched ones follow, by
+name, and take the card's options.
+
+```yaml
+include:
+  area: kitchen
+  device_class: [temperature, humidity]
+exclude:
+  entity: sensor.oven_probe
+  label: ignore
+```
+
+| Key | Matches |
+| --- | --- |
+| `label` | A label on the entity or on its device |
+| `area` | The entity's area, or its device's |
+| `floor` | The floor of that area |
+| `device_class` | The entity's device class, such as `battery` or `temperature` |
+| `domain` | The part of the entity id before the dot, such as `sensor` |
+| `entity` | An entity id (`exclude` only) |
+
+Each key takes one value or a list. In `include`, the values of one key are alternatives and
+different keys must all match: the example above is "temperature or humidity sensors in the
+kitchen". In `exclude`, an entity is left out if it matches any key.
+
+Only entities with a number to show are matched (plus unavailable and unknown ones), so an
+area rule doesn't pull in the room's lights. Entities hidden in Home Assistant are never
+matched. The card notices new matches by itself: add a sensor to the area or give it the
+label, and it appears. A rule that matches nothing reads "No entities match right now."
+
+### `hide_unavailable` (v1.1.0+)
+
+Leaves out every entity that is unavailable or unknown, listed or matched.
+
+```yaml
+hide_unavailable: true
+```
+
+### `limit` (v1.1.0+)
+
+Shows at most this many entities, counted after `sort`. With `sort: none` it keeps the first
+ones in order.
+
+```yaml
+include:
+  device_class: battery
+sort: ascending
+limit: 5
+```
+
+### `color_icon` (v1.1.0+)
+
+Colours each icon with the colour of the band its value is in, so a battery icon turns red
+when low. Unavailable entities keep their usual icon colour.
+
+```yaml
+color_icon: true
+```
+
 ## Per-entity options
 
 These can be written on the card (applying to every entity) or on one entity (applying to
@@ -152,6 +219,7 @@ just that one). An entity's own value wins.
 
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
+| `attribute` | attribute name | none (the state) | **Entities** → row options → Attribute (per entity only) |
 | `name` | text | the entity's friendly name | **Entities** → row options → Name |
 | `icon` | icon, such as `mdi:lock` | the entity's own icon | **Entities** → row options → Icon |
 | `min` | number or entity | `0` | **Limits** → Minimum |
@@ -170,6 +238,23 @@ places in YAML.
 
 On a single entity, the editor's **Show options** chevron reveals Name, Unit, Decimals, Icon,
 Minimum, Maximum, Target, its own Colours and its own three actions.
+
+### `attribute` (v1.1.0+)
+
+Draws one of the entity's attributes instead of its state: a thermostat's current
+temperature, a weather entity's humidity, a media player's volume. Set it per entity.
+
+```yaml
+entities:
+  - entity: climate.lounge
+    attribute: current_temperature
+    unit: °C
+```
+
+The entity's unit and display precision describe its state, so neither is used for an
+attribute: set `unit` yourself, and the decimals default to how the attribute was reported
+(at most 2) until you set `decimals`. When the attribute is missing, the card shows the
+entity's state, so a media player that is off reads "Off".
 
 ### `name` and `icon`
 
@@ -233,9 +318,10 @@ severity:
 
 | Key | Type | Notes |
 | --- | --- | --- |
-| `from` | number | The lower bound of the band, in the entity's units |
+| `from` | number or entity | The lower bound of the band, in the entity's units (an entity from v1.1.0) |
 | `color` | text | A palette name, any CSS colour or a `var(--…)` |
 | `label` | text | Optional. Shown in the legend instead of the generated range |
+| `icon` | icon | Optional. The icon to show while the value is in this band (v1.1.0+) |
 
 ### `tap_action`, `hold_action` and `double_tap_action`
 
