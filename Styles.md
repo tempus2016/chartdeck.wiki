@@ -12,8 +12,9 @@ actions — so switching style is one change in the editor (or one `style:` line
 | [Ring](Style-Ring) (`ring`) | CPU, memory, disk | 1.0 |
 | [Half circle with needle](Style-Needle) (`needle`) | Power, speed | 1.0 |
 | [Three-quarter arc](Style-Arc) (`arc`) | Temperature, humidity, CO₂ | 1.0 |
+| [Line chart](Style-Line) (`line`) | How a sensor changed over hours or days | 1.2 |
 
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).
 
-History and analysis charts are on the [roadmap board](https://github.com/users/tempus2016/projects/5).
+More history and analysis charts are on the [roadmap board](https://github.com/users/tempus2016/projects/5).

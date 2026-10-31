@@ -44,4 +44,4 @@ To use this style, set `style: arc` (or pick **Arc** in the editor's **Style** s
 
 Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
-Previous: [Needle](Style-Needle) · [All styles](Styles)
+Previous: [Needle](Style-Needle) · Next: [Line](Style-Line) · [All styles](Styles)

@@ -52,7 +52,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `title` | text | none | **Title**, at the top |
-| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc` | `bar` | **Style** |
+| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+) | `bar` | **Style** |
 | `entities` | list | none | **Entities** |
 | `show` | `name`, `value`, `icon`, `target`, `legend` toggles | see below | **Display** |
 | `sort` | `none`, `ascending`, `descending` | `none` | **Display** → Sort |
@@ -74,7 +74,7 @@ title: Batteries
 
 ### `style`
 
-Which of the seven [styles](Styles) to draw. Switching style never changes anything else.
+Which of the [styles](Styles) to draw. Switching style never changes anything else. The line chart (v1.2.0+) has its own options, listed on [Line](Style-Line).
 
 ```yaml
 style: ring

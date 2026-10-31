@@ -14,6 +14,7 @@
   - [Ring](Style-Ring)
   - [Needle](Style-Needle)
   - [Arc](Style-Arc)
+  - [Line](Style-Line)
 - [Options](Options)
 - [Visual editor](Visual-Editor)
 - [Colour bands](Colour-Bands)
