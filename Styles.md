@@ -13,6 +13,9 @@ actions — so switching style is one change in the editor (or one `style:` line
 | [Half circle with needle](Style-Needle) (`needle`) | Power, speed | 1.0 |
 | [Three-quarter arc](Style-Arc) (`arc`) | Temperature, humidity, CO₂ | 1.0 |
 | [Line chart](Style-Line) (`line`) | How a sensor changed over hours or days | 1.2 |
+| [Area chart](Style-Area) (`area`) | Solar, power use, import and export either side of zero | 1.3 |
+| [Column chart](Style-Column) (`column`) | Energy per day, rain per hour | 1.3 |
+| [Combined chart](Style-Combined) (`combined`) | Columns, lines and areas together, with a second value axis | 1.3 |
 
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).

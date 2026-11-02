@@ -2,12 +2,14 @@
 
 ## With HACS
 
-Until Chartdeck is in the HACS default list, add it as a custom repository:
+Chartdeck is in the HACS default store, so there is no repository to add:
 
-1. Open **HACS**, choose **⋮ → Custom repositories**.
-2. Repository: `https://github.com/tempus2016/chartdeck`, type: **Dashboard**.
-3. Search for **Chartdeck**, choose **Download**.
-4. Reload your browser (Ctrl/Cmd + Shift + R).
+1. Open **HACS** and search for **Chartdeck**.
+2. Choose **Download**.
+3. Reload your browser (Ctrl/Cmd + Shift + R).
+
+If you added Chartdeck as a custom repository before it joined the default store, you can
+remove that entry under **⋮ → Custom repositories** — your installed card is unaffected.
 
 HACS adds the dashboard resource for you.
 
