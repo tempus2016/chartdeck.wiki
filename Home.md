@@ -24,4 +24,4 @@ A preview of the styles in 1.0.
 
 ## Status
 
-Version 1.0 brought the seven bar and gauge [styles](Styles), 1.2 the [line chart](Style-Line), and 1.3 the [area](Style-Area), [column](Style-Column) and [combined](Style-Combined) charts, with calendar periods and grouping for all history charts. The [roadmap board](https://github.com/users/tempus2016/projects/5) shows what follows and in what order.
+Version 1.0 brought the seven bar and gauge [styles](Styles), 1.2 the [line chart](Style-Line), and 1.3 the [area](Style-Area), [column](Style-Column) and [combined](Style-Combined) charts, with calendar periods and grouping for all history charts. 1.4 added the parts-of-a-total charts: [pie and donut](Style-Pie), [rings](Style-Rings), [pictograph](Style-Pictograph) and [waffle](Style-Waffle). The [roadmap board](https://github.com/users/tempus2016/projects/5) shows what follows and in what order.

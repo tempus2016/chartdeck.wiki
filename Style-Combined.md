@@ -56,4 +56,4 @@ entities:
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
-Previous: [Column](Style-Column) · [All styles](Styles)
+Previous: [Column](Style-Column) · Next: [Pie and donut](Style-Pie) · [All styles](Styles)
