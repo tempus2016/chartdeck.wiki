@@ -55,4 +55,4 @@ Tapping an entity's squares, its legend row or its small waffle runs its `tap_ac
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
-Previous: [Pictograph](Style-Pictograph) · [All styles](Styles)
+Previous: [Pictograph](Style-Pictograph) · Next: [Histogram](Style-Histogram) · [All styles](Styles)

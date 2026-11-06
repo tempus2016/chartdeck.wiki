@@ -20,6 +20,11 @@ actions — so switching style is one change in the editor (or one `style:` line
 | [Rings](Style-Rings) (`rings`) | Several batteries or goals in one dial | 1.4 |
 | [Pictograph](Style-Pictograph) (`pictograph`) | Chores done, glasses of water, people at home | 1.4 |
 | [Waffle](Style-Waffle) (`waffle`) | One share out of 100, or a split of one total | 1.4 |
+| [Histogram](Style-Histogram) (`histogram`) | How long a room spent in each temperature range | 1.5 |
+| [Scatter](Style-Scatter) (`scatter`) | One sensor against another: heating against outside temperature | 1.5 |
+| [Bubble](Style-Bubble) (`bubble`) | A scatter sized by a third sensor: temperature, humidity and CO₂ | 1.5 |
+| [Heatmap](Style-Heatmap) (`heatmap`) | Power by hour and weekday, or a year of days as a calendar | 1.5 |
+| [Box plot](Style-Box-Plot) (`box`) | How readings spread, per entity or per day, week or month | 1.5 |
 
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).

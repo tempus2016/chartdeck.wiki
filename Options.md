@@ -52,7 +52,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `title` | text | none | **Title**, at the top |
-| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle` (v1.4.0+) | `bar` | **Style** |
+| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle` (v1.4.0+), `histogram`, `scatter`, `bubble`, `heatmap`, `box` (v1.5.0+) | `bar` | **Style** |
 | `entities` | list | none | **Entities** |
 | `show` | `name`, `value`, `icon`, `target`, `legend` toggles | see below | **Display** |
 | `sort` | `none`, `ascending`, `descending` | `none` | **Display** → Sort |
@@ -74,7 +74,7 @@ title: Batteries
 
 ### `style`
 
-Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v1.4.0+).
+Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v1.4.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v1.5.0+).
 
 ```yaml
 style: ring
