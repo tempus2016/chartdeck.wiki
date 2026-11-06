@@ -1,4 +1,4 @@
-# Histogram (v1.5.0+)
+# Histogram (v2.0.0+)
 
 ![A histogram of the living room's temperature over a week, each bar the share of time spent in a 1 °C range](images/style-histogram.png)
 

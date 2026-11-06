@@ -1,4 +1,4 @@
-# Bubble (v1.5.0+)
+# Bubble (v2.0.0+)
 
 ![A bubble chart of office humidity against temperature, each bubble sized by CO2, one per hour](images/style-bubble.png)
 

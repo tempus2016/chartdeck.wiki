@@ -1,4 +1,4 @@
-# Box plot (v1.5.0+)
+# Box plot (v2.0.0+)
 
 ![A box plot of inside and outside temperature, a pair of boxes per day for a week](images/style-box.png)
 
@@ -58,4 +58,4 @@ The period, calendar spans, source, axes, gridlines, hover and compact layout ar
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
-Previous: [Heatmap](Style-Heatmap) · [All styles](Styles)
+Previous: [Heatmap](Style-Heatmap) · Next: [Funnel](Style-Funnel) · [All styles](Styles)

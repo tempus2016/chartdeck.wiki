@@ -115,7 +115,7 @@ Gaps where a sensor was unavailable are left as gaps. Long histories are thinned
 
 ### `labels`
 
-`labels: true` prints the value at each point. A series with more than 40 points gets no labels, since they would overlap.
+`labels: true` prints the value at each reading. Since v2.0.0 you can choose which readings get one, where it sits, and whether labels may overlap: see [Value labels](#value-labels-v200).
 
 ## Axes and gridlines
 
@@ -150,6 +150,195 @@ header: over
 
 - `compact: true` cuts the card's padding, tightens the names row, shortens the plot from 180 to 110 px and uses smaller axis text.
 - `header` places the row of names and current values: `above` (the default), `over` the chart's top-left corner on a light wash of the card's background, or `hidden`. Names over the chart still open their entity on tap. A hidden header leaves nothing to tap, so the entities' tap actions don't apply.
+
+## Zoom, pan and the overview strip (v2.0.0+)
+
+![A line chart with an overview strip under it](images/line-zoom.png)
+
+```yaml
+zoom: true
+overview: true
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `zoom` | `false` | Lets you zoom into part of the chart and pan around it |
+| `overview` | `false` | Adds a strip under the chart showing the whole span, with the part on show marked |
+
+With `zoom: true`:
+
+- A mouse drag across the chart selects a span and zooms into it. Once zoomed, dragging pans instead.
+- Two fingers pinch to zoom and move together to pan.
+- Ctrl + scroll (or a trackpad pinch) zooms about the pointer, and sideways scroll pans.
+- A double click or double tap goes back to the whole span, as does the **Reset zoom** button that appears while zoomed.
+- One finger still scrubs the hover readout, and up and down still scroll the page.
+
+Zoomed in, the chart draws only the readings in its window (and one either side), and the value axis fits them. The shortest span you can zoom to is two groups when readings are grouped, otherwise five minutes. The zoom lives on the card, not in its config: it starts again from the whole span when you step to another period or reload the dashboard.
+
+`overview: true` draws a strip under the chart with every series' line over the whole span and a window marking the part on show. Drag the window to move it, drag its edges to resize it, or drag across the strip to choose a new one. Tap the strip to centre the window there, and double-tap to show everything again. With the strip focused, the arrow keys move the window, up and down (or + and −) zoom, and Escape resets. The strip works with or without `zoom`.
+
+Zoom and the overview strip are on the line chart only, and are not drawn when the card shows [small multiples](#small-multiples-v200).
+
+In the editor: **Chart** section, **Zoom and pan (pinch, Ctrl + scroll or drag)** and **Overview strip below the chart**.
+
+## Annotations (v2.0.0+)
+
+![A line chart with a target line, a comfort band, a daily time mark and a label on the peak](images/line-annotations.png)
+
+Annotations mark things on the chart that aren't readings: a target, a comfort range, a time of day, when something switched on, or a label on a reading.
+
+```yaml
+annotations:
+  - type: line
+    value: 21
+    label: Target
+  - type: band
+    from: 18
+    to: 20
+    label: Comfort
+    color: green
+  - type: time
+    times: "07:00"
+    label: Wake
+  - type: state
+    entity: binary_sensor.window
+    state: "on"
+    shade: true
+    label: Window open
+  - type: point
+    at: max
+    label: Peak
+zones: true
+```
+
+| `type` | Options | What it draws |
+|---|---|---|
+| `line` | `value` (needed), `dash` (default `true`) | A line across the chart at a value |
+| `band` | `from`, `to` (one is needed) | A shaded band between two values; leave one out to run to the chart's edge |
+| `time` | `times` | A line down the chart at each time: `"07:00"` every day, or `"2026-10-28 07:00"` once; a list, or text with commas |
+| `state` | `entity` (needed), `state`, `shade` | A mark each time the entity changes (or changes to `state`); `shade: true` also shades the stretches while it is in that state |
+| `point` | `at` (`max`, `min`, `last` or `first`), `entity` | A label on that reading of a series (the first series unless `entity` names another) |
+
+Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states and the primary colour for points. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`.
+
+- Threshold lines widen the value axis, so a target outside the readings' range still shows.
+- Labels for time and state marks run along the top of the plot in two rows. Above 60 marks from one annotation, only the lines are drawn, since the labels would smear together.
+- `zones: true` shades the first entity's [colour bands](Colour-Bands) faintly behind the chart, as severity zones.
+- A mistake in an annotation (a missing `value` on a line, a time the card can't read) is reported on the card with the entry's position, such as `"annotations[2].times" has "7am": use 07:00 or 2026-10-28 07:00`.
+
+Annotations are on the line chart only, and are not drawn when the card shows small multiples.
+
+In the editor: **Chart** section, **Shade the severity bands behind the chart** for `zones`, then the **Annotations** list under it. **Add an annotation:** has a button for each kind, and each entry has its own fields.
+
+## Value labels (v2.0.0+)
+
+![A line chart labelling its highest and lowest readings](images/line-labels.png)
+
+```yaml
+labels: true
+labels_show: minmax
+labels_position: auto
+labels_overlap: false
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `labels` | `false` | Prints values on the readings |
+| `labels_show` | `all` | Which readings: `all` (as many as fit), `last` (the latest), `minmax` (highest and lowest) or `ends` (first and latest) |
+| `labels_position` | `auto` | Where each label sits: `auto` (above peaks, below dips), `above`, `below` or `center` (on the point) |
+| `labels_overlap` | `false` | Lets labels overlap instead of leaving out the ones that would collide |
+
+Labels are placed most important first: the latest reading, then the highest and lowest, then the rest in time order. Each takes the first of its sides that is clear of the labels already placed and stays inside the plot. A label with no clear side is left out, unless `labels_overlap: true`. With overlap allowed and `labels_show: all`, a series with more than 40 readings gets no labels at all. Gaps are never labelled, and neither are the values carried in at the left edge or on to the right edge, which are not new readings. Labels near the plot's left or right edge line up with it instead of running off.
+
+Labels use each entity's own decimals. They follow the zoom window, and each small multiple gets its own.
+
+In the editor: **Chart** section, **Show values on the points**, then **Which readings**, **Label position** and **Let labels overlap** once it is on.
+
+## Synced charts (v2.0.0+)
+
+![Two line charts in the same sync group](images/line-sync.png)
+
+```yaml
+sync: house
+```
+
+Line charts with the same `sync` group name share what the pointer is over. Hovering or touching one shows the guide line and the hover box at the same moment on every other chart in the group. They also share previous and next steps: stepping back a day on one steps back every chart in the group that covers the same kind of period and has its own buttons. Cards find each other anywhere on the dashboard, in stacks, grids or other columns.
+
+A chart doesn't show another chart's moment while your own pointer is on it. In [small multiples](#small-multiples-v200), every small chart's title shows its reading at the shared moment. Zoom is not shared between charts.
+
+In the editor: **Chart** section, **Sync group (charts with the same name share the pointer and period steps)**.
+
+## Small multiples (v2.0.0+)
+
+![Three rooms drawn as small multiples](images/line-multiples.png)
+
+```yaml
+multiples: true
+multiples_scale: auto
+multiples_columns: 3
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `multiples` | `false` | Draws one small chart per entity in a grid, instead of every line in one chart |
+| `multiples_scale` | `auto` | `auto`: one value scale when every entity reads in the same unit, a scale each when they don't. `shared`: one for every chart. `independent`: each chart its own |
+| `multiples_columns` | fits the card | How many charts go across, 1 to 6. Left empty, as many fit as are at least 150 px wide |
+
+The small charts share the time axis. Each has the entity's name and current value as its title, which opens the entity like the header does. While the pointer is over any of them, every title shows its reading at that moment. An entity with no readings in the span says so in its own place. The period buttons stay above the grid.
+
+In small-multiples mode each chart draws its line, value labels and hover readout. Zoom, the overview strip, annotations and highest/lowest marks are not drawn.
+
+In the editor: **Chart** section, **A small chart for each entity**, then **Value scale** and **Columns (empty fits the card)** once it is on.
+
+## Highest, lowest and average (v2.0.0+)
+
+![A line chart marking its high and low with an average line](images/line-extremes.png)
+
+```yaml
+extremes:
+  max: true
+  min: true
+  average: line
+entities:
+  - entity: sensor.living_room
+  - entity: sensor.outside
+    extremes: false
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `extremes.max` | `false` | A ringed dot and a label ("High 14.2 °C · 14:10") at each series' highest reading |
+| `extremes.min` | `false` | The same at the lowest reading |
+| `extremes.average` | `none` | `line`: a dashed line across at the average, labelled at the right edge. `figure`: the label only. `none`: nothing |
+| Per entity `extremes` | `true` | `false` leaves that series out of the marks |
+
+- Only readings taken in the period count. Gaps don't, and nor does the value carried in from before the start.
+- The average on raw history is weighted by how long each value held, so a room at 20 °C all night that flickered to 25 °C for a minute averages near 20. It stops at now, and unavailable stretches count for nothing. Grouped or statistics readings get a plain mean, as each is one equal period.
+- The times in the labels follow your language, clock and time zone. A grouped reading names its group (the day, or the month).
+- Labels keep clear of the dots, of each other and of a header laid over the chart. When neither side is clear they take a side that fits.
+- Marks follow the zoom window. They are not drawn in small multiples.
+
+In the editor: **Chart** section, **Mark the highest reading**, **Mark the lowest reading** and **Average**. While any mark is on, each entity's options gain a **Mark highest, lowest and average** switch to leave it out.
+
+## Logarithmic value scale (v2.0.0+)
+
+![A power line on a log scale, with export left as a gap](images/line-log.png)
+
+```yaml
+y_scale: log
+```
+
+`y_scale: log` puts the value axis on powers of ten, for readings that span several orders of magnitude, such as light from a dim room to full sun, or network traffic with spikes. `linear` (the default) keeps even steps.
+
+- Labels go at each power of ten. Within a decade or two they go at 1, 2 and 5. Across many decades every second or third power is labelled, and the steps between are drawn as fainter gridlines. Small ticks get the decimals they need (0.01) and large ones read short (10K, 1M).
+- Zero and negative readings have no place on a log axis, so they are left as gaps in the line, and the axis starts from the smallest reading above zero. The hover readout still shows their real value.
+- A chart with nothing above zero says **Nothing above zero to draw on a log scale.** instead of drawing an empty axis.
+- `y_min` and `y_max` must be above 0 with a log scale; the card says so if they aren't.
+- Colouring by bands (`color_by: bands`) places its colour changes through the scale, so the line changes colour where the value is drawn.
+
+The log scale is on the line chart only. Columns, areas and the other history charts stand on zero, so they always draw on even steps, whatever `y_scale` says.
+
+In the editor: **Chart** section, **Value scale** (**Even steps** or **Logarithmic (powers of ten)**).
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 

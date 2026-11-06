@@ -1,4 +1,4 @@
-# Heatmap (v1.5.0+)
+# Heatmap (v2.0.0+)
 
 ![A heatmap of a house's power, 7 weekday rows by 24 hours, darker for more power](images/style-heatmap.png)
 

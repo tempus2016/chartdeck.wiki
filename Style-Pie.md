@@ -1,4 +1,4 @@
-# Pie and donut (v1.4.0+)
+# Pie and donut (v2.0.0+)
 
 ![A pie of disk space split between three folders, with a legend of each folder's value and share](images/style-pie.png)
 

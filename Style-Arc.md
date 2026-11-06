@@ -42,6 +42,16 @@ To use this style, set `style: arc` (or pick **Arc** in the editor's **Style** s
 - `decimals` controls the digits in the centre.
 - `target` draws a small marker on the arc.
 
+### Angles, centre text and scale numbers (v2.0.0+)
+
+`start_angle`, `end_angle`, `center` and `center_text` work on the arc as on the ring: see [Angles, centre text and scale numbers](Style-Ring#angles-centre-text-and-scale-numbers-v200).
+
+```yaml
+start_angle: -90
+end_angle: 90
+center: name
+```
+
 Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Needle](Style-Needle) · Next: [Line](Style-Line) · [All styles](Styles)

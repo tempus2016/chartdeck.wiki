@@ -1,4 +1,4 @@
-# Scatter (v1.5.0+)
+# Scatter (v2.0.0+)
 
 ![A scatter chart of heat pump power against outside temperature, one dot per hour](images/style-scatter.png)
 

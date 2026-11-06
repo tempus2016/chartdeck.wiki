@@ -1,4 +1,4 @@
-# Rings (v1.4.0+)
+# Rings (v2.0.0+)
 
 ![Three nested rings for phone, tablet and watch battery, with their average in the middle](images/style-rings.png)
 

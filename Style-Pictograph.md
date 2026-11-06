@@ -1,4 +1,4 @@
-# Pictograph (v1.4.0+)
+# Pictograph (v2.0.0+)
 
 ![Two rows of icons, part filled, for a water butt at 28 % and a wood store at 58 %](images/style-pictograph.png)
 

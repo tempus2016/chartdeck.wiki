@@ -16,17 +16,40 @@ actions — so switching style is one change in the editor (or one `style:` line
 | [Area chart](Style-Area) (`area`) | Solar, power use, import and export either side of zero | 1.3 |
 | [Column chart](Style-Column) (`column`) | Energy per day, rain per hour | 1.3 |
 | [Combined chart](Style-Combined) (`combined`) | Columns, lines and areas together, with a second value axis | 1.3 |
-| [Pie and donut](Style-Pie) (`pie`) | Where today's energy came from, disk space by folder | 1.4 |
-| [Rings](Style-Rings) (`rings`) | Several batteries or goals in one dial | 1.4 |
-| [Pictograph](Style-Pictograph) (`pictograph`) | Chores done, glasses of water, people at home | 1.4 |
-| [Waffle](Style-Waffle) (`waffle`) | One share out of 100, or a split of one total | 1.4 |
-| [Histogram](Style-Histogram) (`histogram`) | How long a room spent in each temperature range | 1.5 |
-| [Scatter](Style-Scatter) (`scatter`) | One sensor against another: heating against outside temperature | 1.5 |
-| [Bubble](Style-Bubble) (`bubble`) | A scatter sized by a third sensor: temperature, humidity and CO₂ | 1.5 |
-| [Heatmap](Style-Heatmap) (`heatmap`) | Power by hour and weekday, or a year of days as a calendar | 1.5 |
-| [Box plot](Style-Box-Plot) (`box`) | How readings spread, per entity or per day, week or month | 1.5 |
+| [Pie and donut](Style-Pie) (`pie`) | Where today's energy came from, disk space by folder | 2.0 |
+| [Rings](Style-Rings) (`rings`) | Several batteries or goals in one dial | 2.0 |
+| [Pictograph](Style-Pictograph) (`pictograph`) | Chores done, glasses of water, people at home | 2.0 |
+| [Waffle](Style-Waffle) (`waffle`) | One share out of 100, or a split of one total | 2.0 |
+| [Histogram](Style-Histogram) (`histogram`) | How long a room spent in each temperature range | 2.0 |
+| [Scatter](Style-Scatter) (`scatter`) | One sensor against another: heating against outside temperature | 2.0 |
+| [Bubble](Style-Bubble) (`bubble`) | A scatter sized by a third sensor: temperature, humidity and CO₂ | 2.0 |
+| [Heatmap](Style-Heatmap) (`heatmap`) | Power by hour and weekday, or a year of days as a calendar | 2.0 |
+| [Box plot](Style-Box-Plot) (`box`) | How readings spread, per entity or per day, week or month | 2.0 |
+| [Funnel](Style-Funnel) (`funnel`) | Solar produced, used, exported: stages that narrow | 2.0 |
+| [Waterfall](Style-Waterfall) (`waterfall`) | How a total is built up or worn down, step by step | 2.0 |
+| [Treemap](Style-Treemap) (`treemap`) | Power use by floor and room, as nested boxes | 2.0 |
+| [Sunburst and icicle](Style-Sunburst) (`sunburst`, `icicle`) | A hierarchy as rings or bars; tap a group to drill in | 2.0 |
+| [Radar](Style-Radar) (`radar`) | Comparing profiles of several values | 2.0 |
+| [Polar area](Style-Polar-Area) (`polar_area`) | Values as slice lengths around a circle | 2.0 |
+| [Grouped and stacked bars](Style-Grouped-Bars) (`grouped_bars`) | Several values side by side, stacked or as 100 % | 2.0 |
+| [Bullet](Style-Bullet) (`bullet`) | A value against its target and ranges | 2.0 |
+| [Lollipop](Style-Lollipop) (`lollipop`) | Many values compared with little ink | 2.0 |
+| [Slope](Style-Slope) (`slope`) | Each entity then and now | 2.0 |
+| [Dumbbell](Style-Dumbbell) (`dumbbell`) | Lowest and highest, or then and now, per entity | 2.0 |
+| [Range area](Style-Range-Area) (`range_area`) | Each period's lowest to highest, shaded | 2.0 |
+| [Sparkline](Style-Sparkline) (`sparkline`) | A tiny trend beside each entity's name and value | 2.0 |
+| [Streamgraph](Style-Streamgraph) (`streamgraph`) | How several entities share a total over time | 2.0 |
+| [Candlestick](Style-Candlestick) (`candlestick`) | Open, high, low and close per period | 2.0 |
+| [Violin and raincloud](Style-Violin) (`violin`) | How readings are spread, as a shape | 2.0 |
+| [Beeswarm](Style-Beeswarm) (`beeswarm`) | Every reading, or every time something turned on | 2.0 |
+| [State timeline](Style-Timeline) (`timeline`) | When each entity was on, off, home or heating | 2.0 |
+| [Climate](Style-Climate) (`climate`) | A thermostat's temperature against its set point | 2.0 |
+| [Sankey](Style-Sankey) (`sankey`) | How power flows between sources and loads | 2.0 |
+| [Wind rose](Style-Wind-Rose) (`wind_rose`) | Where the wind comes from, and how hard | 2.0 |
+| [24-hour clock](Style-Day-Clock) (`day_clock`) | When each entity was on, around the clock | 2.0 |
+| [Trend](Style-Trend) (`trend`) | A compact tile: the value over its recent history | 2.0 |
 
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).
 
-More history and analysis charts are on the [roadmap board](https://github.com/users/tempus2016/projects/5).
+Ideas for more charts are on the [roadmap board](https://github.com/users/tempus2016/projects/5).

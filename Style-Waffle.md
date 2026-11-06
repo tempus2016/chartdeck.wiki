@@ -1,4 +1,4 @@
-# Waffle (v1.4.0+)
+# Waffle (v2.0.0+)
 
 ![A 10 by 10 grid split between solar, grid and battery, with solar's share in large type beside it](images/style-waffle.png)
 
