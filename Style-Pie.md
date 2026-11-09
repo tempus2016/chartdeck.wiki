@@ -63,6 +63,28 @@ Only positive numbers become slices. Unavailable, missing, zero and negative ent
 
 Tapping a slice or a legend row runs the entity's `tap_action` (more-info by default). Drilling into a slice's own parts isn't built yet; a `navigate` tap action to a view of the parts does the job meanwhile.
 
+## Energy dashboard (vNEXT+)
+
+![A donut of where today's energy came from, read from the Energy dashboard: solar 64 % and grid import 36 %, with battery out listed at 0.0 kWh](images/pie-energy.png)
+
+```yaml
+type: custom:chartdeck-card
+style: pie
+title: Where today's energy came from
+source: energy
+period:
+  calendar: day
+```
+
+`source: energy` makes the slices from Home Assistant's Energy dashboard, with no entities to list. Each slice is that flow's total over the card's `period`, read from long-term statistics.
+
+- By default the slices are where the energy came from: grid import, solar and battery out.
+- `energy_flows` picks others, from `grid_import`, `grid_export`, `solar`, `battery_out`, `battery_in`, `gas`, `water` and `devices` (each device in the Energy dashboard as a slice of its own). Mixing gas or water with electricity gives slices in different units, and the middle then shows a total with no unit.
+- `period` is any span the line chart takes: today, the last 24 hours, this month. There are no previous and next buttons, and the chart doesn't name the span, so the title should. With no `period` set the editor fills in today.
+- `sort` orders the slices by their total. Any `entities` you list are added after the energy slices, totalled over the same period.
+
+In the editor: **Readings from** (**Current values** or **Energy dashboard**) at the top of the Chart section, then the period and **Energy flows**. See [`source: energy`](Options#source-energy-vnext).
+
 ## Everything else
 
 Slices grow in when the card appears and glide to their new size when a value changes. Animation is off when `animate: false` is set or the browser asks for reduced motion.

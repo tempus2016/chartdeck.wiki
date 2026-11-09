@@ -50,6 +50,67 @@ color_by: series  # series (default) or bands
 
 When grouped, the time axis puts one label under each group (Mon, Tue… or 26 Oct, or Oct, Nov), every second or third when they wouldn't all fit. The hover readout names the whole group ("26 Oct – 1 Nov") and highlights it.
 
+## Error bars (vNEXT+)
+
+![A column chart of the living room's average temperature per day over a week, each column with a whisker showing one standard deviation either side of the average](images/column-error-bars.png)
+
+```yaml
+group_by: day
+error_bars: std   # none (default), std, min_max or ci95
+```
+
+A whisker over each column shows how the readings inside that group were spread, so a day that swung from 16 to 24 °C looks different from one that held at 20.
+
+| `error_bars` | The whisker runs from… to… |
+|---|---|
+| `none` | No whiskers (the default) |
+| `std` | The average less one standard deviation, to the average plus one |
+| `min_max` | The lowest value in the group, to the highest |
+| `ci95` | The 95 % confidence interval of the average: 1.96 standard deviations divided by the square root of the number of readings, either side |
+
+- The spread is weighted by how long each value held, the same way the column's average is. From statistics, `min_max` uses each row's own lowest and highest.
+- A `std` or `ci95` whisker never reaches past the group's lowest or highest reading, so a positive column's whisker never pushes the axis below zero.
+- Readings next to each other are not independent, so `ci95` comes out narrower than a strict confidence interval. Use it to compare groups with each other.
+- The value axis widens to fit the whiskers. The hover readout adds the range: "Living room 20.1 °C (17.9 – 23.4)".
+
+Whiskers are drawn only where they mean something: when readings are grouped (`group_by` isn't `none`), side by side or a single series (not stacked), without `range: true`. `std` and `ci95` need `aggregate: mean`; `min_max` works with `mean`, `min`, `max`, `first` and `last`. Meters combined with `sum` or `change` get no whiskers, since the spread of a meter's readings says nothing. In those cases the chart draws without whiskers rather than refusing the config.
+
+In the editor: **Error bars (spread in each column)** in the Chart section, shown while readings are grouped.
+
+## Now line (vNEXT+)
+
+```yaml
+period:
+  last: 7
+  unit: day
+group_by: day
+now_marker: line   # off (default), line, time or countdown
+```
+
+When the last column is still running (today, on a chart grouped by day), a line marks the present moment inside it and moves once a minute. It works as on the line chart: see [Now line](Style-Line#now-line-vnext). The countdown reads the `time` [annotations](Style-Line#annotations-v200) in the card's config, though the column chart doesn't draw them.
+
+In the editor: **Now line** in the Chart section.
+
+## Energy dashboard (vNEXT+)
+
+![A stacked column chart of the last 24 hours from the Energy dashboard: grid import, solar and battery out stacked up from zero each hour, grid export and battery in hanging below it](images/column-energy.png)
+
+```yaml
+type: custom:chartdeck-card
+style: column
+title: Energy, last 24 hours
+source: energy
+period:
+  last: 24
+  unit: hour
+group_by: hour
+stack: normal
+```
+
+`source: energy` draws the flows set up in Home Assistant's Energy dashboard without listing any entities: grid import and export, solar and battery by default. On a column chart, energy leaving the house (grid export and battery charging) hangs below the axis. Hover readouts, labels and the header still read it as a positive amount, and a stack's total is what came in less what went out. `energy_split: false` stacks everything upward instead. See [`source: energy`](Options#source-energy-vnext) for the flows and the rest.
+
+In the editor: **Readings from** → **Energy dashboard** in the Chart section, then **Energy flows** and **Export and battery charging below the axis**.
+
 ## Everything else
 
 The period, calendar spans, source, axes, gridlines, hover and compact layout are the same as on the line chart. See [Line](Style-Line#period-and-source) for each one.

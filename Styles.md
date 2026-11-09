@@ -48,8 +48,16 @@ actions — so switching style is one change in the editor (or one `style:` line
 | [Wind rose](Style-Wind-Rose) (`wind_rose`) | Where the wind comes from, and how hard | 2.0 |
 | [24-hour clock](Style-Day-Clock) (`day_clock`) | When each entity was on, around the clock | 2.0 |
 | [Trend](Style-Trend) (`trend`) | A compact tile: the value over its recent history | 2.0 |
+| [Marimekko](Style-Marimekko) (`marimekko`) | A total split two ways: energy by room and by use | vNEXT |
+| [Chord](Style-Chord) (`chord`) | Flows both ways between a few places, round a circle | vNEXT |
+| [Battery grid](Style-Battery) (`battery`) | Every battery in the house, emptiest first | vNEXT |
+| [Spiral](Style-Spiral) (`spiral`) | A daily or weekly routine, one turn per day or week | vNEXT |
+| [Strip plot](Style-Strip-Plot) (`strip_plot`) | Every reading as a dot, with a line at the median | vNEXT |
+| [Cycle plot](Style-Cycle-Plot) (`cycle_plot`) | The average day for each weekday, side by side | vNEXT |
 
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).
+
+For the badge row at the top of a Sections view there is also a [Chartdeck badge](Badge) (vNEXT+): one entity as a value, sparkline, ring or thin bar.
 
 Ideas for more charts are on the [roadmap board](https://github.com/users/tempus2016/projects/5).

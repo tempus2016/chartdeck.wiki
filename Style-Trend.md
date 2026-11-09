@@ -98,4 +98,4 @@ The period, calendar spans, previous and next buttons, source and grouping are t
 
 Layout: one tile for the whole card. Every shared option is described on the [Options](Options) page.
 
-Previous: [24-hour clock](Style-Day-Clock) · [All styles](Styles)
+Previous: [24-hour clock](Style-Day-Clock) · Next: [Marimekko](Style-Marimekko) · [All styles](Styles)

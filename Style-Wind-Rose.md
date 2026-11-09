@@ -50,6 +50,12 @@ Hovering or touching a petal shows its direction and share of the time, and the 
 
 In the editor: the period, calendar spans, previous and next buttons and source, then **Directions**, **Calm below**, the hover switch and **Compact**. Grouping is left out: it means nothing to a rose.
 
+## Conditions and units (vNEXT+)
+
+- A [`when`](Options#when-vnext) on the direction or speed entity (or on the card) hides the time its condition didn't hold. A stretch hidden from either is left out of the rose, so the prevailing direction, mean speed, strongest reading and calm share use only the time kept: the wind while a window was open, say.
+- [Unit conversion](Options#unit-conversion-vnext) applies to the speed: an m/s sensor with `unit: km/h` is drawn in km/h, and its default speed bands are the km/h ones. Band starts and `calm` you type are in the shown unit. Directions are never converted.
+- [Transforms](Options#transform-vnext) don't apply to a wind rose.
+
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
 Previous: [Sankey](Style-Sankey) · Next: [24-hour clock](Style-Day-Clock) · [All styles](Styles)

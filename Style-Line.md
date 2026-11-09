@@ -219,7 +219,7 @@ zones: true
 | `state` | `entity` (needed), `state`, `shade` | A mark each time the entity changes (or changes to `state`); `shade: true` also shades the stretches while it is in that state |
 | `point` | `at` (`max`, `min`, `last` or `first`), `entity` | A label on that reading of a series (the first series unless `entity` names another) |
 
-Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states and the primary colour for points. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`.
+Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states and the primary colour for points. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`. Since vNEXT, an entity's state is converted from its own unit to the chart's unit when the two are a known pair (a °F helper on a °C chart lands at the right height; see [unit conversion](Options#unit-conversion-vnext)). Numbers you type are never converted.
 
 - Threshold lines widen the value axis, so a target outside the readings' range still shows.
 - Labels for time and state marks run along the top of the plot in two rows. Above 60 marks from one annotation, only the lines are drawn, since the labels would smear together.
@@ -229,6 +229,43 @@ Every annotation also takes `label` and `color` (a palette name or any CSS colou
 Annotations are on the line chart only, and are not drawn when the card shows small multiples.
 
 In the editor: **Chart** section, **Shade the severity bands behind the chart** for `zones`, then the **Annotations** list under it. **Add an annotation:** has a button for each kind, and each entry has its own fields.
+
+### Thresholds that follow an entity's history (vNEXT+)
+
+![A line chart of a home battery's charge over today, with the tariff drawn as a stepped dashed line and the area under each step shaded green, amber or red by the rate](images/line-threshold-history.png)
+
+A `line` annotation whose `value` is an entity sits at that entity's current state. With `history: true` it follows the entity's history over the chart's span instead, as a stepped line: each state held until the next. That fits a tariff that changes every half hour, or a thermostat's set point through the day.
+
+```yaml
+annotations:
+  - type: line
+    value: sensor.electricity_rate
+    history: true      # follow the entity's history (default false)
+    zone: below        # shade above or below the line (default: no shading)
+    label: Rate p/kWh
+    color: grey
+    severity:          # optional: shade each step by its value
+      - from: 0
+        color: green
+      - from: 20
+        color: amber
+      - from: 30
+        color: red
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `history` | `false` | Draws the entity's history over the span as a stepped line |
+| `zone` | none | `above` or `below`: shades the side of the stepped line, in the annotation's colour |
+| `severity` | none | [Colour bands](Colour-Bands) for the zone: each step is shaded in the colour of the band its value falls in |
+
+- Unavailable stretches end the line; the value before a gap holds up to the gap. The last value carries on to now (or the end of the span).
+- The value axis widens to every step in the span, so a past peak is on show.
+- The history loads the way the chart's own series do. A span over 7 days, or a card with `source: statistics`, reads long-term statistics; an entity without statistics (no `state_class`) falls back to history. While it loads, or if it can't be read, the line sits flat at the current state.
+- The bands in `severity` are in the threshold entity's own units (p/kWh above), not the chart's, so they are written on the annotation. The card's own bands are not used for the zone.
+- `history`, `zone` and `severity` are for `line` annotations only.
+
+In the editor: each line annotation has **Follow the entity's history (stepped)** and **Shade** (**Nothing**, **Above the line**, **Below the line**). With a shade chosen, **Shade colours by the line's value (optional bands)** adds the bands.
 
 ## Value labels (v2.0.0+)
 
@@ -339,6 +376,164 @@ y_scale: log
 The log scale is on the line chart only. Columns, areas and the other history charts stand on zero, so they always draw on even steps, whatever `y_scale` says.
 
 In the editor: **Chart** section, **Value scale** (**Even steps** or **Logarithmic (powers of ten)**).
+
+## Forecast (vNEXT+)
+
+![A line chart of solar power over the last day, the readings drawn solid up to now and the forecast for the rest of the day drawn dashed after it, under a small "Forecast" label](images/line-forecast.png)
+
+A series can name a forecast. The chart draws it dashed in the series' colour from now on and, when the span ends now, stretches the time axis past now to show it.
+
+```yaml
+forecast_hours: 24     # how far past now the axis may stretch (default 24)
+entities:
+  - entity: sensor.solar_power
+    forecast:
+      entity: sensor.solcast_pv_forecast_forecast_today
+      attribute: detailedForecast
+      value_key: pv_estimate   # optional: guessed when left out
+      time_key: period_start   # optional: guessed when left out
+      multiply: 1000           # optional: kW forecast on a W sensor
+  - entity: sensor.outside_temperature
+    forecast:
+      entity: weather.home
+      type: hourly             # hourly (default), daily or twice_daily
+```
+
+| Key under `forecast` | Default | What it is |
+|---|---|---|
+| `entity` | none (needed) | The entity holding the forecast |
+| `attribute` | see below | The attribute with the forecast list |
+| `value_key` | guessed | The key holding each value: `value`, `pv_estimate`, `watts`, `price`, `total`, `temperature` or `native_temperature` is tried in turn |
+| `time_key` | guessed | The key holding each time: `datetime`, `period_start`, `start`, `starts_at`, `startsAt`, `time`, `from` or `date` is tried in turn |
+| `type` | `hourly` | For a weather entity: `hourly`, `daily` or `twice_daily` |
+| `multiply` | `1` | Multiplies every value, for a forecast in another unit |
+
+- **Where it is read from:** the `attribute` when one is named. It can be a list of objects, a list of `[time, value]` pairs, or a map of time to value (as Forecast.Solar's `watts`). Times can be ISO text or epoch seconds or milliseconds.
+- **Weather entities** with no `attribute` read Home Assistant's weather forecast service (the old `forecast` attribute when the entity still has one), with `temperature` as the value. Any other entity with no `attribute` reads its `forecast` attribute.
+- **It starts at now**, at the forecast's value there, and isn't joined to the last reading: a forecast that disagrees with what happened should look like it. Forecast points before now aren't drawn; the history covers them.
+- **The time axis** stretches past now to the last forecast reading, at most `forecast_hours` ahead, when the span ends now (a rolling span, or a calendar span with `until: now`). A span drawn to its end (`until: end`) already reaches past now, so it isn't stretched. A span wholly in the past shows no forecast.
+- The value axis fits the forecast too. The hover readout lists "Solar forecast" and lets the pointer move into the future.
+- Zoom and the log scale apply to forecasts. Small multiples don't draw them.
+- A forecast with no `entity` yet (half filled in the editor) is ignored.
+
+In the editor: each entity's options end with a folding **Forecast** section: **Forecast entity**, **Attribute**, **Weather forecast**, **Value key**, **Time key** and **Multiply values by**. **Show forecasts this far ahead** appears in the Chart section once an entity has a forecast.
+
+## Anomalies (vNEXT+)
+
+![A line chart of bathroom humidity over five days, a shaded band of the normal range around the line, and red dots on a sudden spike and a sudden drop labelled +9.9σ and under −10σ](images/line-anomalies.png)
+
+```yaml
+anomalies: true
+anomalies_window: 2h    # auto (default), or a time: 30min, 2h, 1d, 1w; a bare number is minutes
+anomalies_sigma: 3      # how far out counts, in standard deviations (default 3)
+anomalies_color: red    # the markers' colour (default red)
+anomalies_band: true    # shade the normal band (default true)
+```
+
+Marks readings that are far from what is normal around them. For each reading, the chart looks at the other readings within a window centred on it, finds their typical value and spread, and marks the reading when it is more than `anomalies_sigma` spreads away. The band from typical less `sigma` spreads to typical plus `sigma` spreads is shaded behind the line in the series' colour.
+
+- `anomalies_window: auto` is a twelfth of the span.
+- The typical value is the median and the spread comes from the median absolute deviation, which a spike can't inflate the way an average and standard deviation would. Labels still read in σ.
+- A reading needs at least five neighbours, two on each side, to be judged. The latest reading is judged once two more arrive after it.
+- Up to three labels ("+3.4σ", "−2.1σ") go on the furthest-out marks, one per spike. Beyond 10σ they read "over +10σ" or "under −10σ". A label that doesn't fit clear of the other marks is left out; its dot still says the same on hover.
+- Gaps and the value carried in at the left edge are not judged. Readings are counted, not weighted by time.
+- With `zoom`, it looks at the readings on show; with the log scale, at those above zero. Small multiples don't draw it.
+
+In the editor: **Mark readings far from normal** in the Chart section; once it is on, **Window**, **How far out to mark, in standard deviations**, **Marker colour** and **Shade the normal band**.
+
+## Earlier spans behind the chart (vNEXT+)
+
+![A line chart of the living room's temperature today, with yesterday as a thin grey line and last week as a dashed grey line behind it, and a key under the names](images/line-compare.png)
+
+```yaml
+period:
+  calendar: day
+  until: end
+compare: [1d, 7d]     # one offset or a list of up to 4
+compare_style: grey   # grey (default) or series
+```
+
+`compare` draws the same entities over earlier spans faintly behind the current lines, moved forward so each earlier moment sits over the same time of day now. Yesterday's evening peak sits over this evening. `period.offset` and the previous and next buttons show an earlier span *instead*; `compare` puts it behind.
+
+- Offsets are a whole number and a unit: `h` (hours), `d` (days), `w` (weeks), `mo` (months) or `y` (years), such as `12h`, `1d`, `7d`, `3mo` or `1y`.
+- Hours are by the clock. Days and longer are by the calendar, keeping the time of day, so a comparison across a clock change still lines up.
+- The first offset is drawn solid, the next dashed, then dotted, then dash-dot. `compare_style: series` draws them in a faded series colour instead of grey.
+- A key under the names says which is which ("Yesterday", "Last week", "Last month", "Last year", or "3 days earlier"); `show.name: false` hides it. The hover readout lists each earlier value.
+- The earlier spans are grouped exactly as the chart is, follow it when you step to another period, and load once. One that fails or is still loading is left out.
+- The value axis fits them, and zoom and the log scale apply. Small multiples don't draw them.
+
+In the editor: **Compare with earlier spans (drawn faintly behind)** in the Chart section, right after the period, with Yesterday, Last week, 28 days earlier and Last year to pick from or your own offset. **Colour of the earlier spans** appears once one is set.
+
+## Now line (vNEXT+)
+
+![A line chart of the living room's temperature today drawn to midnight, with a dark vertical line at now and a label reading "Heating on in 3 h 15 m" beside the dashed time marks for 06:30 and 16:00](images/line-now-marker.png)
+
+```yaml
+period:
+  calendar: day
+  until: end
+now_marker: countdown   # off (default), line, time or countdown
+annotations:
+  - type: time
+    times: "06:30, 16:00"
+    label: Heating on
+```
+
+A vertical line with a dot at the top marks the present moment when the span runs past it: today, this week or this month with `until: end`. It moves once a minute.
+
+| `now_marker` | Label |
+|---|---|
+| `off` | No line (the default) |
+| `line` | The line only |
+| `time` | The line and the current time |
+| `countdown` | The line and the time to the next mark of a `time` annotation: "Heating on in 3 h 15 m", or "Next in 25 m" when that annotation has no label. With no mark due in the next two days it shows the time |
+
+- A rolling span ends at now, so the line would sit on the right edge: it is left out there.
+- The line slides to its new place each minute, without motion when the browser asks for less.
+- It also works on the [column chart](Style-Column#now-line-vnext). Small multiples don't draw it. The [state timeline](Style-Timeline) has its own now line.
+
+In the editor: **Now line** in the Chart section.
+
+## Showing a series only while something holds (vNEXT+)
+
+![A line chart of a heating flow temperature drawn only while the heat pump runs, the hidden readings as a faint grey line, and a strip under the plot filled where the condition held](images/line-when.png)
+
+```yaml
+when_ghost: true    # a faint line of the hidden readings (default false)
+when_strip: true    # a strip under the plot showing when each condition held (default false)
+entities:
+  - entity: sensor.flow_temperature
+    when:
+      entity: sensor.heat_pump_power
+      above: 50
+```
+
+A `when` on an entity (or on the card) shows its readings only while another entity is in a state, or above or below a value; the rest are gaps. How `when` is written, and which charts read it, is on [Options](Options#when-vnext). The line chart can also show what was hidden:
+
+- `when_ghost: true` draws every reading of a conditional series as a thin faint line behind it, so you can see what the gaps left out. The value axis fits the faint line; the hover readout, labels and highest/lowest marks still use only the kept readings.
+- `when_strip: true` adds a strip under the plot with a row per condition, filled where it held, in the colour of the first series it governs, with its text over the row ("Heat pump power > 50"). With the overview strip on, the condition strip sits above it. It follows the zoom.
+- Both work on the line and [area](Style-Area) charts (the faint line on an unstacked area only), and are not drawn in small multiples.
+
+In the editor: under the style's own options in the Chart section, **Show every series only while this entity** and its state, above and below fields, then **Faint line of the hidden readings** and **Strip showing when it held**. Each entity's own condition is in its options.
+
+## Hiding a series from the names row (vNEXT+)
+
+![A line chart of four room temperatures with the bedroom's name dimmed and struck through in the names row and its line left out of the plot](images/line-legend-toggle.png)
+
+```yaml
+legend_toggle: true
+```
+
+`legend_toggle: true` turns the names row into switches. Tap a name to hide or show that series; hold it (half a second), or Shift-click it, to show only that one, and again to show them all.
+
+- A hidden series leaves the plot, the value axis, the hover readout, labels and marks. Its name stays in the row, dimmed and struck through, and the other series keep their colours.
+- With every series hidden, the chart says "Every series is hidden. Tap a name to show it again."
+- What is hidden is remembered per card in the browser, so it survives a reload. Changing the card's config starts again with everything shown.
+- With it on, tapping a name no longer opens the entity's more-info dialog.
+- It needs the names row to be there: it is off with `header: hidden`, with `multiples: true`, or with both names and values hidden.
+- It works on every chart with the names row: line, area, column, combined, range area, histogram, streamgraph, box plot and candlestick. On the candlestick the candle's own entity can't be hidden.
+
+In the editor: **Tap a name to hide or show it** in the Chart section, under the names and compact options.
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 

@@ -66,6 +66,11 @@ In the editor: **Show the set point**, **Shade while heating or cooling**, **Sha
 
 The period, calendar spans, previous and next buttons, axes, gridlines and compact layout are the same as on the line chart. See [Line](Style-Line#period-and-source).
 
+## Units (vNEXT+)
+
+- `unit: °F` (or `°C`, `K`) on the thermostat converts its temperatures from Home Assistant's unit system: the header, the temperature, the set point or range, the axis and the hover readout. Any other `unit` is shown as text. See [unit conversion](Options#unit-conversion-vnext).
+- [Transforms](Options#transform-vnext) and [`when`](Options#when-vnext) don't apply to the climate chart: it shows one thermostat's own record, and a `when` left in the YAML is accepted and ignored.
+
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
 Previous: [State timeline](Style-Timeline) · Next: [Sankey](Style-Sankey) · [All styles](Styles)

@@ -46,7 +46,7 @@ To use this style, set `style: day_clock` (or pick **24-hour clock** under **His
 days: 1            # 1 to 31; more than 1 draws the average day
 center: total      # total (default), now or none
 bucket: 60         # minutes per bar on number rings: 15, 30 or 60
-aggregate: auto    # auto (default): change for meters, else the average; or any of the usual
+aggregate: mean    # left out (default): change for meters, else the average; or any of the usual
 period:
   offset: 0        # days (or runs of `days`) back; 0 is today
   navigate: true   # previous and next buttons
@@ -63,6 +63,12 @@ entities:
 Hovering or touching a ring's stretch or bar shows its time ("6:00 – 7:00 PM") and that ring's state or value.
 
 In the editor: **Days**, **Periods back**, the previous and next buttons, **In the middle**, **One bar for every**, **Combine with** and the hover switch. Each entity has a **Colour** and **Counts as on**.
+
+## Transforms, conditions and units (vNEXT+)
+
+- A per-entity [`transform`](Options#transform-vnext) works on number rings: a running total or a rate of change, folded into the slots. A transformed entity is averaged in each slot unless `aggregate` is set. On/off rings ignore it.
+- A [`when`](Options#when-vnext) hides the time the condition didn't hold, so time on, switch-ons and each slot's value count only the time it did.
+- [Unit conversion](Options#unit-conversion-vnext) applies to number rings.
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 

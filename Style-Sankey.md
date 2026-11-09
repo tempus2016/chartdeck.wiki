@@ -60,6 +60,29 @@ Hovering or touching a band highlights it and shows "Solar → House" with its v
 
 In the editor: **Colour flows by** in the Chart section. Each entity has **Flows from**, **Flows to** and **Flow colour**.
 
+## Energy dashboard (vNEXT+)
+
+![A Sankey of today's energy from the Energy dashboard: grid import and solar flow into Home, and Home flows on to grid export, battery in, a kettle and untracked use](images/sankey-energy.png)
+
+```yaml
+type: custom:chartdeck-card
+style: sankey
+title: Energy today
+source: energy
+period:
+  calendar: day
+```
+
+`source: energy` builds the flows from Home Assistant's Energy dashboard, with no entities to list. Each flow is its total over the card's `period`, read from long-term statistics.
+
+- **The flows:** grid import, solar and battery out flow into **Home**; Home flows on to grid export, battery in and each individual device set up in the Energy dashboard. What comes in and isn't accounted for by those becomes a grey **Untracked use** flow (or **Used at home** when no devices are drawn), with no tap action.
+- `energy_flows` picks which to draw, from `grid_import`, `grid_export`, `solar`, `battery_out`, `battery_in` and `devices` (all of them by default). Gas and water don't run through the house's electricity, so a Sankey refuses them.
+- `period` is any span the line chart takes: the last 24 hours, today, this week, yesterday with `offset: 1`. There are no previous and next buttons, and the chart doesn't name the span, so the title should. With no `period` set the editor fills in today.
+- Any `entities` you list are drawn after the energy flows, totalled over the same period.
+- When nothing flowed in the period the card says "Nothing flowed in this period."
+
+In the editor: **Readings from** (**Current values** or **Energy dashboard**) at the top of the Chart section; Energy dashboard shows the period fields and **Energy flows**. See [`source: energy`](Options#source-energy-vnext).
+
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
 Previous: [Climate](Style-Climate) · Next: [Wind rose](Style-Wind-Rose) · [All styles](Styles)

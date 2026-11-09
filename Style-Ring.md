@@ -61,6 +61,25 @@ tick_labels: true        # needle only: numbers along the scale
 
 In the editor they sit in the **Style** section under the style picker, while a gauge style is chosen: **Start angle**, **End angle**, **In the middle**, **Text** and, for the needle, **Numbers on the scale**.
 
+### Recent range behind the gauge (vNEXT+)
+
+![Three arc gauges of room humidity, each with a faint grey band inside the arc from the lowest to the highest reading of the last 24 hours and a darker tick at the average](images/gauge-ghost.png)
+
+Ring, arc and needle gauges can show where the value has been lately: a faint band from the lowest to the highest reading of the last 24 hours (or 7 days), with a stronger tick at the average. A reading that sits at the top of its usual range, or one that has barely moved, shows at a glance.
+
+```yaml
+ghost: 24h   # off (default), 24h or 7d
+```
+
+- `24h` reads the last 24 hours of history for each entity. `7d` reads hourly long-term statistics, and falls back to history for a sensor without statistics (one with no `state_class`). An `attribute` always reads history.
+- The average is weighted by how long each value held, so a brief spike doesn't pull it.
+- The band sits inside the scale on the needle, and between the centre and the track on the ring and arc. A reading that hasn't moved still gets a thin sliver.
+- Hovering the band shows the numbers: "Last 24 hours: 22 % to 68 %, mean 46 %".
+- Every gauge on the page that shows the same entity and span shares one load. It is read again on the next redraw once it is 5 minutes old (24 hours) or an hour old (7 days).
+- Like the angles, `ghost` is the card's option: every gauge on the card gets it.
+
+In the editor: **Recent range behind the gauge** in the **Style** section under the style picker, while ring, arc or needle is chosen.
+
 Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Tank](Style-Tank) · Next: [Needle](Style-Needle) · [All styles](Styles)

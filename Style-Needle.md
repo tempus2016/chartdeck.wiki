@@ -48,6 +48,14 @@ center: band
 tick_labels: true
 ```
 
+### Recent range behind the gauge (vNEXT+)
+
+`ghost: 24h` (or `7d`) draws a faint band behind the needle's scale from the lowest to the highest reading of that span, with a tick at the average: see [Recent range behind the gauge](Style-Ring#recent-range-behind-the-gauge-vnext). In the editor it is **Recent range behind the gauge**, in the **Style** section.
+
+```yaml
+ghost: 24h
+```
+
 Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Ring](Style-Ring) · Next: [Arc](Style-Arc) · [All styles](Styles)

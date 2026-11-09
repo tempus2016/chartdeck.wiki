@@ -52,6 +52,14 @@ end_angle: 90
 center: name
 ```
 
+### Recent range behind the gauge (vNEXT+)
+
+`ghost: 24h` (or `7d`) draws a faint band behind the arc from the lowest to the highest reading of that span, with a tick at the average: see [Recent range behind the gauge](Style-Ring#recent-range-behind-the-gauge-vnext). In the editor it is **Recent range behind the gauge**, in the **Style** section.
+
+```yaml
+ghost: 24h
+```
+
 Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Needle](Style-Needle) · Next: [Line](Style-Line) · [All styles](Styles)
