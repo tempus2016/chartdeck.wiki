@@ -222,7 +222,7 @@ Shows a history chart's series only while another entity is in a state, or above
 
 ```yaml
 when:                       # card: every series without its own
-  entity: person.john
+  entity: person.sam
   state: home
 entities:
   - sensor.living_room_power
