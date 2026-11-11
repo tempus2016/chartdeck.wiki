@@ -63,7 +63,7 @@ Only positive numbers become slices. Unavailable, missing, zero and negative ent
 
 Tapping a slice or a legend row runs the entity's `tap_action` (more-info by default). Drilling into a slice's own parts isn't built yet; a `navigate` tap action to a view of the parts does the job meanwhile.
 
-## Energy dashboard (vNEXT+)
+## Energy dashboard (v2.2.0+)
 
 ![A donut of where today's energy came from, read from the Energy dashboard: solar 64 % and grid import 36 %, with battery out listed at 0.0 kWh](images/pie-energy.png)
 
@@ -83,7 +83,7 @@ period:
 - `period` is any span the line chart takes: today, the last 24 hours, this month. There are no previous and next buttons, and the chart doesn't name the span, so the title should. With no `period` set the editor fills in today.
 - `sort` orders the slices by their total. Any `entities` you list are added after the energy slices, totalled over the same period.
 
-In the editor: **Readings from** (**Current values** or **Energy dashboard**) at the top of the Chart section, then the period and **Energy flows**. See [`source: energy`](Options#source-energy-vnext).
+In the editor: **Readings from** (**Current values** or **Energy dashboard**) at the top of the Chart section, then the period and **Energy flows**. See [`source: energy`](Options#source-energy-v220).
 
 ## Everything else
 

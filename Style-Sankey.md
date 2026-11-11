@@ -60,7 +60,7 @@ Hovering or touching a band highlights it and shows "Solar → House" with its v
 
 In the editor: **Colour flows by** in the Chart section. Each entity has **Flows from**, **Flows to** and **Flow colour**.
 
-## Energy dashboard (vNEXT+)
+## Energy dashboard (v2.2.0+)
 
 ![A Sankey of today's energy from the Energy dashboard: grid import and solar flow into Home, and Home flows on to grid export, battery in, a kettle and untracked use](images/sankey-energy.png)
 
@@ -81,7 +81,7 @@ period:
 - Any `entities` you list are drawn after the energy flows, totalled over the same period.
 - When nothing flowed in the period the card says "Nothing flowed in this period."
 
-In the editor: **Readings from** (**Current values** or **Energy dashboard**) at the top of the Chart section; Energy dashboard shows the period fields and **Energy flows**. See [`source: energy`](Options#source-energy-vnext).
+In the editor: **Readings from** (**Current values** or **Energy dashboard**) at the top of the Chart section; Energy dashboard shows the period fields and **Energy flows**. See [`source: energy`](Options#source-energy-v220).
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 

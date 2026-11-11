@@ -64,11 +64,11 @@ Hovering or touching a ring's stretch or bar shows its time ("6:00 – 7:00 PM")
 
 In the editor: **Days**, **Periods back**, the previous and next buttons, **In the middle**, **One bar for every**, **Combine with** and the hover switch. Each entity has a **Colour** and **Counts as on**.
 
-## Transforms, conditions and units (vNEXT+)
+## Transforms, conditions and units (v2.2.0+)
 
-- A per-entity [`transform`](Options#transform-vnext) works on number rings: a running total or a rate of change, folded into the slots. A transformed entity is averaged in each slot unless `aggregate` is set. On/off rings ignore it.
-- A [`when`](Options#when-vnext) hides the time the condition didn't hold, so time on, switch-ons and each slot's value count only the time it did.
-- [Unit conversion](Options#unit-conversion-vnext) applies to number rings.
+- A per-entity [`transform`](Options#transform-v220) works on number rings: a running total or a rate of change, folded into the slots. A transformed entity is averaged in each slot unless `aggregate` is set. On/off rings ignore it.
+- A [`when`](Options#when-v220) hides the time the condition didn't hold, so time on, switch-ons and each slot's value count only the time it did.
+- [Unit conversion](Options#unit-conversion-v220) applies to number rings.
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 

@@ -1,4 +1,4 @@
-# Spiral (vNEXT+)
+# Spiral (v2.2.0+)
 
 ![A spiral of a week of bathroom humidity: seven turns, one per day, the oldest in the middle and today on the outside, each hour shaded darker for more humidity, with midnight at the top and a legend giving the scale from 23 to 83 %](images/style-spiral.png)
 

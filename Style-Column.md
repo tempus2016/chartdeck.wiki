@@ -50,7 +50,7 @@ color_by: series  # series (default) or bands
 
 When grouped, the time axis puts one label under each group (Mon, Tue… or 26 Oct, or Oct, Nov), every second or third when they wouldn't all fit. The hover readout names the whole group ("26 Oct – 1 Nov") and highlights it.
 
-## Error bars (vNEXT+)
+## Error bars (v2.2.0+)
 
 ![A column chart of the living room's average temperature per day over a week, each column with a whisker showing one standard deviation either side of the average](images/column-error-bars.png)
 
@@ -77,7 +77,7 @@ Whiskers are drawn only where they mean something: when readings are grouped (`g
 
 In the editor: **Error bars (spread in each column)** in the Chart section, shown while readings are grouped.
 
-## Now line (vNEXT+)
+## Now line (v2.2.0+)
 
 ```yaml
 period:
@@ -87,11 +87,11 @@ group_by: day
 now_marker: line   # off (default), line, time or countdown
 ```
 
-When the last column is still running (today, on a chart grouped by day), a line marks the present moment inside it and moves once a minute. It works as on the line chart: see [Now line](Style-Line#now-line-vnext). The countdown reads the `time` [annotations](Style-Line#annotations-v200) in the card's config, though the column chart doesn't draw them.
+When the last column is still running (today, on a chart grouped by day), a line marks the present moment inside it and moves once a minute. It works as on the line chart: see [Now line](Style-Line#now-line-v220). The countdown reads the `time` [annotations](Style-Line#annotations-v200) in the card's config, though the column chart doesn't draw them.
 
 In the editor: **Now line** in the Chart section.
 
-## Energy dashboard (vNEXT+)
+## Energy dashboard (v2.2.0+)
 
 ![A stacked column chart of the last 24 hours from the Energy dashboard: grid import, solar and battery out stacked up from zero each hour, grid export and battery in hanging below it](images/column-energy.png)
 
@@ -107,7 +107,7 @@ group_by: hour
 stack: normal
 ```
 
-`source: energy` draws the flows set up in Home Assistant's Energy dashboard without listing any entities: grid import and export, solar and battery by default. On a column chart, energy leaving the house (grid export and battery charging) hangs below the axis. Hover readouts, labels and the header still read it as a positive amount, and a stack's total is what came in less what went out. `energy_split: false` stacks everything upward instead. See [`source: energy`](Options#source-energy-vnext) for the flows and the rest.
+`source: energy` draws the flows set up in Home Assistant's Energy dashboard without listing any entities: grid import and export, solar and battery by default. On a column chart, energy leaving the house (grid export and battery charging) hangs below the axis. Hover readouts, labels and the header still read it as a positive amount, and a stack's total is what came in less what went out. `energy_split: false` stacks everything upward instead. See [`source: energy`](Options#source-energy-v220) for the flows and the rest.
 
 In the editor: **Readings from** → **Energy dashboard** in the Chart section, then **Energy flows** and **Export and battery charging below the axis**.
 

@@ -54,12 +54,12 @@ Hovering or touching a candle shows its period ("Week of 3 Nov" for weeks) with 
 
 In the editor: **One candle per**, **Entities underneath: combine readings with**, **Colour when it rose**, **Colour when it fell** and **Draw the other entities underneath as**. Each entity has a **Colour**.
 
-## Transforms, conditions and units (vNEXT+)
+## Transforms, conditions and units (v2.2.0+)
 
-- A per-entity [`transform`](Options#transform-vnext) works on the candle's entity and on the entities underneath: candles of a daily running total, or of a meter's rate. The header then shows the total or the rate.
-- A [`when`](Options#when-vnext) hides readings of the candles and of the entities underneath before they are grouped.
-- [Unit conversion](Options#unit-conversion-vnext) applies to every series.
-- [`legend_toggle`](Options#legend_toggle-vnext) hides and shows the entities underneath; the candle's own entity can't be hidden.
+- A per-entity [`transform`](Options#transform-v220) works on the candle's entity and on the entities underneath: candles of a daily running total, or of a meter's rate. The header then shows the total or the rate.
+- A [`when`](Options#when-v220) hides readings of the candles and of the entities underneath before they are grouped.
+- [Unit conversion](Options#unit-conversion-v220) applies to every series.
+- [`legend_toggle`](Options#legend_toggle-v220) hides and shows the entities underneath; the candle's own entity can't be hidden.
 
 ## Everything else
 

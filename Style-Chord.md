@@ -1,4 +1,4 @@
-# Chord (vNEXT+)
+# Chord (v2.2.0+)
 
 ![A chord diagram of today's energy between solar, grid, battery and house: each node is an arc round a circle as long as everything flowing in and out of it, joined by ribbons as wide as each flow](images/style-chord.png)
 

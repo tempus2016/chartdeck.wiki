@@ -1,4 +1,4 @@
-# Strip plot (vNEXT+)
+# Strip plot (v2.2.0+)
 
 ![A strip plot of four room temperatures over the last day: a row of dots per room, one dot per reading spread across the row, with a dark line across each row at its median and the median written under the room's name](images/style-strip-plot.png)
 

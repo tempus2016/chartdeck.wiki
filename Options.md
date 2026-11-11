@@ -52,7 +52,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `title` | text | none | **Title**, at the top |
-| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (vNEXT+) | `bar` | **Style** |
+| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (v2.2.0+) | `bar` | **Style** |
 | `entities` | list | none | **Entities** |
 | `show` | `name`, `value`, `icon`, `target`, `legend` toggles | see below | **Display** |
 | `sort` | `none`, `ascending`, `descending` | `none` | **Display** → Sort |
@@ -63,10 +63,10 @@ Only `type` and `entities` are needed. Everything else has a default.
 | `hide_unavailable` | true / false | `false` | **Display** → Hide unavailable entities |
 | `limit` | whole number, 1 or more | no limit | **Display** → Show at most |
 | `color_icon` | true / false | `false` | **Colours** → Colour icons to match their band |
-| `when` | condition | none | **Chart** → Show every series only while this entity (vNEXT+) |
-| `legend_toggle` | true / false | `false` | **Chart** → Tap a name to hide or show it (vNEXT+) |
-| `export` | true / false | `false` | **Display** → Export menu (vNEXT+) |
-| `source: energy` | with `energy_flows` and `energy_split` | none | **Chart** → Readings from → Energy dashboard (vNEXT+) |
+| `when` | condition | none | **Chart** → Show every series only while this entity (v2.2.0+) |
+| `legend_toggle` | true / false | `false` | **Chart** → Tap a name to hide or show it (v2.2.0+) |
+| `export` | true / false | `false` | **Display** → Export menu (v2.2.0+) |
+| `source: energy` | with `energy_flows` and `energy_split` | none | **Chart** → Readings from → Energy dashboard (v2.2.0+) |
 
 ### `title`
 
@@ -78,7 +78,7 @@ title: Batteries
 
 ### `style`
 
-Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The vNEXT charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (vNEXT+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (vNEXT+).
+Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The v2.2.0 charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (v2.2.0+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (v2.2.0+).
 
 ```yaml
 style: ring
@@ -216,7 +216,7 @@ when low. Unavailable entities keep their usual icon colour.
 color_icon: true
 ```
 
-### `when` (vNEXT+)
+### `when` (v2.2.0+)
 
 Shows a history chart's series only while another entity is in a state, or above or below a value. Readings outside are gaps, as if the sensor had been unavailable. Set it on the card for every series, or on one entity for just that one.
 
@@ -248,19 +248,19 @@ entities:
 
 It works on the line, area, column, combined, range area, sparkline, streamgraph, beeswarm, violin, histogram, heatmap, dumbbell, slope, trend, waterfall, state timeline, box plot, candlestick, 24-hour clock and wind rose charts. On the 24-hour clock, time on and switch-ons count only the time the condition held; on the wind rose, direction and speed are each hidden by their own condition, and the rose uses only the time both were kept. The climate chart accepts `when` but doesn't apply it: a thermostat's temperature, set point and heating are one record.
 
-The line and area charts can also draw the hidden readings faintly (`when_ghost`) and a strip showing when each condition held (`when_strip`): see [Line](Style-Line#showing-a-series-only-while-something-holds-vnext).
+The line and area charts can also draw the hidden readings faintly (`when_ghost`) and a strip showing when each condition held (`when_strip`): see [Line](Style-Line#showing-a-series-only-while-something-holds-v220).
 
 In the editor: each entity's options have **Show only while this entity**, **…is in state (commas between)**, **…is above** and **…is below**. The card's own condition is in the Chart section, under the style's options: **Show every series only while this entity** and the same three fields.
 
-### `legend_toggle` (vNEXT+)
+### `legend_toggle` (v2.2.0+)
 
-Turns the row of names above a chart into switches: tap a name to hide or show that series, hold it to show only that one. What is hidden is remembered per card in the browser. It works on the charts with that row: line, area, column, combined, range area, histogram, streamgraph, box plot and candlestick. See [Line](Style-Line#hiding-a-series-from-the-names-row-vnext).
+Turns the row of names above a chart into switches: tap a name to hide or show that series, hold it to show only that one. What is hidden is remembered per card in the browser. It works on the charts with that row: line, area, column, combined, range area, histogram, streamgraph, box plot and candlestick. See [Line](Style-Line#hiding-a-series-from-the-names-row-v220).
 
 ```yaml
 legend_toggle: true
 ```
 
-### `export` (vNEXT+)
+### `export` (v2.2.0+)
 
 ![A line chart with its export menu open at the top right: Save as PNG, Save as SVG, Copy CSV and Copy YAML](images/export-menu.png)
 
@@ -287,7 +287,7 @@ export: true
 
 In the editor: **Export menu** in the Display section, for chart styles.
 
-### `source: energy` (vNEXT+)
+### `source: energy` (v2.2.0+)
 
 Draws the flows set up in Home Assistant's Energy dashboard, without listing any entities. The card reads the dashboard's settings, finds the statistic for each flow, and draws it from long-term statistics.
 
@@ -306,8 +306,8 @@ energy_split: true
 | `energy_split` | true / false | `true` | **Chart** → Export and battery charging below the axis (column and area) |
 
 - **Line, column and area** draw the flows over time, an hour at a time by default, as how much each meter rose. With no `energy_flows` they draw grid import and export, solar, and battery out and in. The names row shows each flow's total over the span.
-- **Column and area** draw energy leaving the house (grid export and battery charging) below the axis, as negative values; hover readouts, labels and the header still read it positive. `energy_split: false` stacks everything upward. See [Column](Style-Column#energy-dashboard-vnext).
-- **Pie and Sankey** draw each flow's total over the card's `period`: see [Pie](Style-Pie#energy-dashboard-vnext) and [Sankey](Style-Sankey#energy-dashboard-vnext). A pie defaults to where the energy came from (grid import, solar, battery out); a Sankey to every electricity flow and the devices, and it refuses `gas` and `water`.
+- **Column and area** draw energy leaving the house (grid export and battery charging) below the axis, as negative values; hover readouts, labels and the header still read it positive. `energy_split: false` stacks everything upward. See [Column](Style-Column#energy-dashboard-v220).
+- **Pie and Sankey** draw each flow's total over the card's `period`: see [Pie](Style-Pie#energy-dashboard-v220) and [Sankey](Style-Sankey#energy-dashboard-v220). A pie defaults to where the energy came from (grid import, solar, battery out); a Sankey to every electricity flow and the devices, and it refuses `gas` and `water`.
 - `devices` draws each individual device from the Energy dashboard as a series of its own.
 - Other styles refuse `source: energy` with a message listing the ones that take it. `energy_flows` and `energy_split` need `source: energy`.
 - A flow whose statistic has no entity (an integration's own statistic, or a meter that has been removed) is still drawn, named from the Energy dashboard or the statistic. It has no more-info dialog, and never reads "Entity not found".
@@ -330,14 +330,14 @@ just that one). An entity's own value wins.
 | `min` | number or entity | `0` | **Limits** → Minimum |
 | `max` | number or entity | `100` | **Limits** → Maximum |
 | `target` | number or entity | none | **Limits** → Target |
-| `unit` | text; converts between known units (vNEXT+) | the entity's unit | **Display** → Unit |
+| `unit` | text; converts between known units (v2.2.0+) | the entity's unit | **Display** → Unit |
 | `decimals` | whole number, 0–20 | see below | **Display** → Decimals |
 | `severity` | list of bands | one band in the theme's primary colour | **Colours** |
 | `tap_action` | action | `more-info` | **Actions** |
 | `hold_action` | action | `none` | **Actions** |
 | `double_tap_action` | action | `none` | **Actions** |
-| `transform` | `cumulative` or `derivative`, with its own keys | none | **Entities** → row options → Transform (per entity only, vNEXT+) |
-| `when` | condition | the card's `when` | **Entities** → row options → Show only while this entity (vNEXT+) |
+| `transform` | `cumulative` or `derivative`, with its own keys | none | **Entities** → row options → Transform (per entity only, v2.2.0+) |
+| `when` | condition | the card's `when` | **Entities** → row options → Show only while this entity (v2.2.0+) |
 
 At card level the editor shows `unit`, `decimals`, `min`, `max`, `target`, `severity` and the
 three actions. `name` and `icon` are set per entity. Every option in the table works in both
@@ -394,8 +394,8 @@ In the editor, each of the three has a drop-down with **Default**, **Number** an
 - If the entity you gave for a limit is unavailable or not a number, the card uses the
   default for that limit (0 for `min`, 100 for `max`, no marker for `target`) and logs a
   console warning once.
-- (vNEXT+) A limit read from an entity is converted from that entity's own unit to the unit
-  the card shows, when the two are a known pair (see [unit conversion](#unit-conversion-vnext)).
+- (v2.2.0+) A limit read from an entity is converted from that entity's own unit to the unit
+  the card shows, when the two are a known pair (see [unit conversion](#unit-conversion-v220)).
   This holds even without `unit` set: a °C sensor with `max` from a °F `input_number` now
   reads the helper in °C. Before, such a limit was used as it stood, so this only changes
   cards whose limit was already in the wrong unit. Numbers you type are never converted.
@@ -413,7 +413,7 @@ unit: kW
 decimals: 2
 ```
 
-### Unit conversion (vNEXT+)
+### Unit conversion (v2.2.0+)
 
 `unit` converts when it can. When the sensor's own unit and the `unit` you set are both in one of the families below, the card converts the value, its history, and any limit or colour band start read from another entity. Otherwise `unit` stays the text shown after the value, as before.
 
@@ -446,7 +446,7 @@ entities:
 
 In the editor, an entity's **Unit** becomes a drop-down of the units its sensor converts to, when the sensor's unit is one the card knows; you can still type any text. The card-wide **Unit** in Display stays a text box.
 
-### `transform` (vNEXT+)
+### `transform` (v2.2.0+)
 
 Turns a series into its running total or its rate of change before it is drawn. Set it per entity, in its options; a card-wide `transform` does nothing.
 
@@ -530,7 +530,7 @@ severity:
 
 | Key | Type | Notes |
 | --- | --- | --- |
-| `from` | number or entity | The lower bound of the band, in the entity's units (an entity from v1.1.0; an entity's state is converted from its own unit from vNEXT) |
+| `from` | number or entity | The lower bound of the band, in the entity's units (an entity from v1.1.0; an entity's state is converted from its own unit from v2.2.0) |
 | `color` | text | A palette name, any CSS colour or a `var(--…)` |
 | `label` | text | Optional. Shown in the legend instead of the generated range |
 | `icon` | icon | Optional. The icon to show while the value is in this band (v1.1.0+) |

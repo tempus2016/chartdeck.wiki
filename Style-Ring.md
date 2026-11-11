@@ -61,7 +61,7 @@ tick_labels: true        # needle only: numbers along the scale
 
 In the editor they sit in the **Style** section under the style picker, while a gauge style is chosen: **Start angle**, **End angle**, **In the middle**, **Text** and, for the needle, **Numbers on the scale**.
 
-### Recent range behind the gauge (vNEXT+)
+### Recent range behind the gauge (v2.2.0+)
 
 ![Three arc gauges of room humidity, each with a faint grey band inside the arc from the lowest to the highest reading of the last 24 hours and a darker tick at the average](images/gauge-ghost.png)
 

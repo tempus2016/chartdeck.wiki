@@ -1,4 +1,4 @@
-# Cycle plot (vNEXT+)
+# Cycle plot (v2.2.0+)
 
 ![A cycle plot of server CPU over four weeks: seven small panels, Sunday to Saturday, each with a line of the average for every hour of that day and a dashed red line at the panel's own average](images/style-cycle-plot.png)
 

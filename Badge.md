@@ -1,4 +1,4 @@
-# Badge (vNEXT+)
+# Badge (v2.2.0+)
 
 ![Two rows of Chartdeck badges: the grid, outside temperature and humidity as values beside a tinted icon; then the outside temperature as a sparkline, a phone battery as a small ring and kitchen humidity as a thin bar](images/badge.png)
 

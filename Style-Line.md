@@ -219,7 +219,7 @@ zones: true
 | `state` | `entity` (needed), `state`, `shade` | A mark each time the entity changes (or changes to `state`); `shade: true` also shades the stretches while it is in that state |
 | `point` | `at` (`max`, `min`, `last` or `first`), `entity` | A label on that reading of a series (the first series unless `entity` names another) |
 
-Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states and the primary colour for points. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`. Since vNEXT, an entity's state is converted from its own unit to the chart's unit when the two are a known pair (a °F helper on a °C chart lands at the right height; see [unit conversion](Options#unit-conversion-vnext)). Numbers you type are never converted.
+Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states and the primary colour for points. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`. Since v2.2.0, an entity's state is converted from its own unit to the chart's unit when the two are a known pair (a °F helper on a °C chart lands at the right height; see [unit conversion](Options#unit-conversion-v220)). Numbers you type are never converted.
 
 - Threshold lines widen the value axis, so a target outside the readings' range still shows.
 - Labels for time and state marks run along the top of the plot in two rows. Above 60 marks from one annotation, only the lines are drawn, since the labels would smear together.
@@ -230,7 +230,7 @@ Annotations are on the line chart only, and are not drawn when the card shows sm
 
 In the editor: **Chart** section, **Shade the severity bands behind the chart** for `zones`, then the **Annotations** list under it. **Add an annotation:** has a button for each kind, and each entry has its own fields.
 
-### Thresholds that follow an entity's history (vNEXT+)
+### Thresholds that follow an entity's history (v2.2.0+)
 
 ![A line chart of a home battery's charge over today, with the tariff drawn as a stepped dashed line and the area under each step shaded green, amber or red by the rate](images/line-threshold-history.png)
 
@@ -377,7 +377,7 @@ The log scale is on the line chart only. Columns, areas and the other history ch
 
 In the editor: **Chart** section, **Value scale** (**Even steps** or **Logarithmic (powers of ten)**).
 
-## Forecast (vNEXT+)
+## Forecast (v2.2.0+)
 
 ![A line chart of solar power over the last day, the readings drawn solid up to now and the forecast for the rest of the day drawn dashed after it, under a small "Forecast" label](images/line-forecast.png)
 
@@ -418,7 +418,7 @@ entities:
 
 In the editor: each entity's options end with a folding **Forecast** section: **Forecast entity**, **Attribute**, **Weather forecast**, **Value key**, **Time key** and **Multiply values by**. **Show forecasts this far ahead** appears in the Chart section once an entity has a forecast.
 
-## Anomalies (vNEXT+)
+## Anomalies (v2.2.0+)
 
 ![A line chart of bathroom humidity over five days, a shaded band of the normal range around the line, and red dots on a sudden spike and a sudden drop labelled +9.9σ and under −10σ](images/line-anomalies.png)
 
@@ -441,7 +441,7 @@ Marks readings that are far from what is normal around them. For each reading, t
 
 In the editor: **Mark readings far from normal** in the Chart section; once it is on, **Window**, **How far out to mark, in standard deviations**, **Marker colour** and **Shade the normal band**.
 
-## Earlier spans behind the chart (vNEXT+)
+## Earlier spans behind the chart (v2.2.0+)
 
 ![A line chart of the living room's temperature today, with yesterday as a thin grey line and last week as a dashed grey line behind it, and a key under the names](images/line-compare.png)
 
@@ -464,7 +464,7 @@ compare_style: grey   # grey (default) or series
 
 In the editor: **Compare with earlier spans (drawn faintly behind)** in the Chart section, right after the period, with Yesterday, Last week, 28 days earlier and Last year to pick from or your own offset. **Colour of the earlier spans** appears once one is set.
 
-## Now line (vNEXT+)
+## Now line (v2.2.0+)
 
 ![A line chart of the living room's temperature today drawn to midnight, with a dark vertical line at now and a label reading "Heating on in 3 h 15 m" beside the dashed time marks for 06:30 and 16:00](images/line-now-marker.png)
 
@@ -490,11 +490,11 @@ A vertical line with a dot at the top marks the present moment when the span run
 
 - A rolling span ends at now, so the line would sit on the right edge: it is left out there.
 - The line slides to its new place each minute, without motion when the browser asks for less.
-- It also works on the [column chart](Style-Column#now-line-vnext). Small multiples don't draw it. The [state timeline](Style-Timeline) has its own now line.
+- It also works on the [column chart](Style-Column#now-line-v220). Small multiples don't draw it. The [state timeline](Style-Timeline) has its own now line.
 
 In the editor: **Now line** in the Chart section.
 
-## Showing a series only while something holds (vNEXT+)
+## Showing a series only while something holds (v2.2.0+)
 
 ![A line chart of a heating flow temperature drawn only while the heat pump runs, the hidden readings as a faint grey line, and a strip under the plot filled where the condition held](images/line-when.png)
 
@@ -508,7 +508,7 @@ entities:
       above: 50
 ```
 
-A `when` on an entity (or on the card) shows its readings only while another entity is in a state, or above or below a value; the rest are gaps. How `when` is written, and which charts read it, is on [Options](Options#when-vnext). The line chart can also show what was hidden:
+A `when` on an entity (or on the card) shows its readings only while another entity is in a state, or above or below a value; the rest are gaps. How `when` is written, and which charts read it, is on [Options](Options#when-v220). The line chart can also show what was hidden:
 
 - `when_ghost: true` draws every reading of a conditional series as a thin faint line behind it, so you can see what the gaps left out. The value axis fits the faint line; the hover readout, labels and highest/lowest marks still use only the kept readings.
 - `when_strip: true` adds a strip under the plot with a row per condition, filled where it held, in the colour of the first series it governs, with its text over the row ("Heat pump power > 50"). With the overview strip on, the condition strip sits above it. It follows the zoom.
@@ -516,7 +516,7 @@ A `when` on an entity (or on the card) shows its readings only while another ent
 
 In the editor: under the style's own options in the Chart section, **Show every series only while this entity** and its state, above and below fields, then **Faint line of the hidden readings** and **Strip showing when it held**. Each entity's own condition is in its options.
 
-## Hiding a series from the names row (vNEXT+)
+## Hiding a series from the names row (v2.2.0+)
 
 ![A line chart of four room temperatures with the bedroom's name dimmed and struck through in the names row and its line left out of the plot](images/line-legend-toggle.png)
 

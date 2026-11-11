@@ -1,4 +1,4 @@
-# Battery grid (vNEXT+)
+# Battery grid (v2.2.0+)
 
 ![A battery grid of eight devices sorted from the emptiest: a battery outline for each, filled to its level in amber below 40 % and green above, with the percentage and the device's name under it](images/style-battery.png)
 

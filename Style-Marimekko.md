@@ -1,4 +1,4 @@
-# Marimekko (vNEXT+)
+# Marimekko (v2.2.0+)
 
 ![A marimekko chart of energy by room and use: a column each for the kitchen, living room and office, as wide as the room's total, split into heating, lighting and appliances with each part's share printed on it](images/style-marimekko.png)
 

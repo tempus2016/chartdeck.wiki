@@ -51,10 +51,10 @@ When stacked, the series are compared at every moment any of them changed (a val
 - `dots: true` puts a dot at each reading.
 - Per entity: `color`, `dash` and `on_top` work as on the [line chart](Style-Line#per-entity-color-dash-and-on_top).
 
-## Energy dashboard and conditions (vNEXT+)
+## Energy dashboard and conditions (v2.2.0+)
 
-- `source: energy` draws the Energy dashboard's flows over time without listing entities. As on the [column chart](Style-Column#energy-dashboard-vnext), grid export and battery charging sit below the axis unless `energy_split: false`. See [`source: energy`](Options#source-energy-vnext).
-- A series with a [`when`](Options#when-vnext) is shown only while its condition holds. `when_ghost` and `when_strip` work as on the [line chart](Style-Line#showing-a-series-only-while-something-holds-vnext); the faint line of hidden readings is drawn on an unstacked chart only.
+- `source: energy` draws the Energy dashboard's flows over time without listing entities. As on the [column chart](Style-Column#energy-dashboard-v220), grid export and battery charging sit below the axis unless `energy_split: false`. See [`source: energy`](Options#source-energy-v220).
+- A series with a [`when`](Options#when-v220) is shown only while its condition holds. `when_ghost` and `when_strip` work as on the [line chart](Style-Line#showing-a-series-only-while-something-holds-v220); the faint line of hidden readings is drawn on an unstacked chart only.
 
 ## Everything else
 

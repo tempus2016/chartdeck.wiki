@@ -52,12 +52,12 @@ Hovering or touching a box shows its highest, quartiles, median, lowest, average
 
 In the editor: the period and source, **Group readings by**, **Boxes**, **Whiskers reach**, **Show each reading**, the axes and layout. Each entity has a **Box colour**.
 
-## Transforms, conditions and units (vNEXT+)
+## Transforms, conditions and units (v2.2.0+)
 
-- A per-entity [`transform`](Options#transform-vnext) works here: box a running total (`cumulative`) or a rate of change (`derivative`) instead of the readings. With `source: statistics` it works on the statistics' averages.
-- A [`when`](Options#when-vnext) hides readings before the boxes are worked out, so each box describes only the time the condition held.
-- [Unit conversion](Options#unit-conversion-vnext) applies to the readings, so the boxes are in the unit shown.
-- [`legend_toggle`](Options#legend_toggle-vnext) hides and shows entities from the names row.
+- A per-entity [`transform`](Options#transform-v220) works here: box a running total (`cumulative`) or a rate of change (`derivative`) instead of the readings. With `source: statistics` it works on the statistics' averages.
+- A [`when`](Options#when-v220) hides readings before the boxes are worked out, so each box describes only the time the condition held.
+- [Unit conversion](Options#unit-conversion-v220) applies to the readings, so the boxes are in the unit shown.
+- [`legend_toggle`](Options#legend_toggle-v220) hides and shows entities from the names row.
 
 ## Everything else
 
