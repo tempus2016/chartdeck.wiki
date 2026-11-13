@@ -63,7 +63,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | `hide_unavailable` | true / false | `false` | **Display** → Hide unavailable entities |
 | `limit` | whole number, 1 or more | no limit | **Display** → Show at most |
 | `color_icon` | true / false | `false` | **Colours** → Colour icons to match their band |
-| `when` | condition | none | **Chart** → Show every series only while this entity (v2.2.0+) |
+| `when` | condition | none | **Chart** → Only show the series while… (v2.2.0+) |
 | `legend_toggle` | true / false | `false` | **Chart** → Tap a name to hide or show it (v2.2.0+) |
 | `export` | true / false | `false` | **Display** → Export menu (v2.2.0+) |
 | `source: energy` | with `energy_flows` and `energy_split` | none | **Chart** → Readings from → Energy dashboard (v2.2.0+) |
@@ -250,7 +250,7 @@ It works on the line, area, column, combined, range area, sparkline, streamgraph
 
 The line and area charts can also draw the hidden readings faintly (`when_ghost`) and a strip showing when each condition held (`when_strip`): see [Line](Style-Line#showing-a-series-only-while-something-holds-v220).
 
-In the editor: each entity's options have **Show only while this entity**, **…is in state (commas between)**, **…is above** and **…is below**. The card's own condition is in the Chart section, under the style's options: **Show every series only while this entity** and the same three fields.
+In the editor: each entity's options have the heading **Only show this series while…** with **Entity**, **is in state**, **is above** and **is below** (since v2.3.0; before that the labels were **Show only while this entity**, **…is in state (commas between)**, **…is above** and **…is below**). The card's own condition is in the Chart section, under the style's options: **Only show the series while…** and the same four fields.
 
 ### `legend_toggle` (v2.2.0+)
 
@@ -337,7 +337,7 @@ just that one). An entity's own value wins.
 | `hold_action` | action | `none` | **Actions** |
 | `double_tap_action` | action | `none` | **Actions** |
 | `transform` | `cumulative` or `derivative`, with its own keys | none | **Entities** → row options → Transform (per entity only, v2.2.0+) |
-| `when` | condition | the card's `when` | **Entities** → row options → Show only while this entity (v2.2.0+) |
+| `when` | condition | the card's `when` | **Entities** → row options → Only show this series while… (v2.2.0+) |
 
 At card level the editor shows `unit`, `decimals`, `min`, `max`, `target`, `severity` and the
 three actions. `name` and `icon` are set per entity. Every option in the table works in both
@@ -495,7 +495,7 @@ entities:
 | `transform` | `derivative` | none | **Transform** → Rate of change |
 | `transform_unit_time` | `s`, `min`, `h`, `d` | `h` | **Rate per** |
 | `transform_smoothing` | whole number, 1–100 | `1` (off) | **Smooth over readings** |
-| `transform_smoothing_time` | a time up to 7 days: a number then `s`, `min`, `h` or `d` (`90s`, `15min`, `1.5h`, `1d`) | none | **Smooth over time (like 15min; used instead of readings)** |
+| `transform_smoothing_time` | a time up to 7 days: a number then `s`, `min`, `h` or `d` (`90s`, `15min`, `1.5h`, `1d`) | none | **Smooth over time** |
 
 - The rate at each reading is the change from the reading before, divided by the time between them, drawn at the later reading. kWh per hour reads as kW (Wh per hour as W, MWh per hour as MW); anything else as its unit per time (°C/h, L/min).
 - **A meter** (state class `total_increasing`): a fall is a reset, so that step is dropped and measuring starts again from the new reading. Other sensors can have a negative rate.

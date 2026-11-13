@@ -179,7 +179,7 @@ Zoomed in, the chart draws only the readings in its window (and one either side)
 
 Zoom and the overview strip are on the line chart only, and are not drawn when the card shows [small multiples](#small-multiples-v200).
 
-In the editor: **Chart** section, **Zoom and pan (pinch, Ctrl + scroll or drag)** and **Overview strip below the chart**.
+In the editor: **Chart** section, **Markers and extras**: **Zoom and pan** and **Overview strip below the chart**.
 
 ## Annotations (v2.0.0+)
 
@@ -303,7 +303,7 @@ Line charts with the same `sync` group name share what the pointer is over. Hove
 
 A chart doesn't show another chart's moment while your own pointer is on it. In [small multiples](#small-multiples-v200), every small chart's title shows its reading at the shared moment. Zoom is not shared between charts.
 
-In the editor: **Chart** section, **Sync group (charts with the same name share the pointer and period steps)**.
+In the editor: **Chart** section, **Layout and sharing**: **Sync group**.
 
 ## Small multiples (v2.0.0+)
 
@@ -514,7 +514,7 @@ A `when` on an entity (or on the card) shows its readings only while another ent
 - `when_strip: true` adds a strip under the plot with a row per condition, filled where it held, in the colour of the first series it governs, with its text over the row ("Heat pump power > 50"). With the overview strip on, the condition strip sits above it. It follows the zoom.
 - Both work on the line and [area](Style-Area) charts (the faint line on an unstacked area only), and are not drawn in small multiples.
 
-In the editor: under the style's own options in the Chart section, **Show every series only while this entity** and its state, above and below fields, then **Faint line of the hidden readings** and **Strip showing when it held**. Each entity's own condition is in its options.
+In the editor: in the Chart section under the style's own options, the heading **Only show the series while…** with **Entity**, **is in state**, **is above** and **is below** fields, then **Faint line of the hidden readings** and **Strip showing when it held**. Each entity's own condition is in its options.
 
 ## Hiding a series from the names row (v2.2.0+)
 
