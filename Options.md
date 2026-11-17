@@ -325,6 +325,7 @@ just that one). An entity's own value wins.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `attribute` | attribute name | none (the state) | **Entities** → row options → Attribute (per entity only) |
+| `state_map` | state: number pairs | none | **Entities** → row options → States as numbers (per entity only, v2.4.0+) |
 | `name` | text | the entity's friendly name | **Entities** → row options → Name |
 | `icon` | icon, such as `mdi:lock` | the entity's own icon | **Entities** → row options → Icon |
 | `min` | number or entity | `0` | **Limits** → Minimum |
@@ -343,7 +344,7 @@ At card level the editor shows `unit`, `decimals`, `min`, `max`, `target`, `seve
 three actions. `name` and `icon` are set per entity. Every option in the table works in both
 places in YAML.
 
-On a single entity, the editor's **Show options** chevron reveals Name, Unit, Decimals, Icon,
+On a single entity, the editor's **Show options** chevron reveals Attribute, States as numbers, Name, Unit, Decimals, Icon,
 Minimum, Maximum, Target, its own Colours and its own three actions.
 
 ### `attribute` (v1.1.0+)
@@ -362,6 +363,29 @@ The entity's unit and display precision describe its state, so neither is used f
 attribute: set `unit` yourself, and the decimals default to how the attribute was reported
 (at most 2) until you set `decimals`. When the attribute is missing, the card shows the
 entity's state, so a media player that is off reads "Off".
+
+### `state_map` (v2.4.0+)
+
+Draws states that are words as numbers, so a heating action, a mode or an enum sensor can be
+charted. Set it per entity. It works on the state, or on the `attribute` when one is set.
+
+```yaml
+entities:
+  - entity: climate.lounge
+    attribute: hvac_action
+    state_map:
+      heating: 100
+      idle: 0
+```
+
+- The bar, gauge or line is drawn at the mapped number; the value text still shows the word
+  ("Heating"), as Home Assistant formats it.
+- States match exactly first, then ignoring case and spaces at the ends.
+- A state that isn't in the map is read as before: numbers stay numbers, `on`/`off` on a chart
+  stay 1 and 0, and any other word is a gap.
+- In the editor, **Add state** fills in the entity's current state first, then the other states
+  it is known to take (an enum sensor's options, a thermostat's modes or HVAC actions). The first
+  state gets 0 and each one after it 100 more, so a two-state pair reads as 0–100 %.
 
 ### `name` and `icon`
 
