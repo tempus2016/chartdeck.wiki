@@ -54,10 +54,14 @@ actions — so switching style is one change in the editor (or one `style:` line
 | [Spiral](Style-Spiral) (`spiral`) | A daily or weekly routine, one turn per day or week | 2.2 |
 | [Strip plot](Style-Strip-Plot) (`strip_plot`) | Every reading as a dot, with a line at the median | 2.2 |
 | [Cycle plot](Style-Cycle-Plot) (`cycle_plot`) | The average day for each weekday, side by side | 2.2 |
+| [Duration curve](Style-Duration-Curve) (`duration_curve`) | How long a sensor spent above each value, such as solar output | vNEXT |
+| [Time in each state](Style-State-Duration) (`state_duration`) | How many hours a day each entity spent heating, on or away | vNEXT |
 
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).
 
 For the badge row at the top of a Sections view there is also a [Chartdeck badge](Badge) (v2.2.0+): one entity as a value, sparkline, ring or thin bar.
+
+Under a tile card there is a [Chartdeck tile feature](Tile-Feature) (vNEXT+): a small sparkline, columns or a bar for the tile's entity, or another one.
 
 Ideas for more charts are on the [roadmap board](https://github.com/users/tempus2016/projects/5).

@@ -111,6 +111,28 @@ stack: normal
 
 In the editor: **Readings from** → **Energy dashboard** in the Chart section, then **Energy flows** and **Export and battery charging below the axis**.
 
+## Cost (vNEXT+)
+
+```yaml
+group_by: day
+entities:
+  - sensor.grid_import_energy
+cost:
+  price: 0.24                    # per kWh, outside the tariff periods
+  tariff:
+    - { from: "00:30", to: "05:30", price: 0.09, name: Off-peak, color: green }
+    - { from: "16:00", to: "19:00", price: 0.32, name: Peak, color: red }
+  split: true                    # each column stacked by tariff band
+```
+
+With `cost`, each column shows what that group's energy cost, in your Home Assistant currency. `split: true` stacks each column by tariff band, with a key of the bands under the names and a row for each band in the hover readout. It works on a chart whose entities aren't stacked. Prices, tariffs, pence and the rest are on [Options](Options#cost-vnext).
+
+In the editor: **Cost** under the Chart section's folds, with **Stack each column by tariff band** once there is a tariff period.
+
+## Table, summary, History and keyboard (vNEXT+)
+
+As on the line chart, a column chart can switch to a [table](Options#table_toggle-vnext) of its groups, describe itself for [screen readers](Options#summary-and-show_summary-vnext), open the [History panel](Options#point_action-vnext) at a tapped column (a grouped column opens its whole group), and be read [from the keyboard](Options#keyboard_nav-vnext).
+
 ## Everything else
 
 The period, calendar spans, source, axes, gridlines, hover and compact layout are the same as on the line chart. See [Line](Style-Line#period-and-source) for each one.

@@ -56,6 +56,11 @@ When stacked, the series are compared at every moment any of them changed (a val
 - `source: energy` draws the Energy dashboard's flows over time without listing entities. As on the [column chart](Style-Column#energy-dashboard-v220), grid export and battery charging sit below the axis unless `energy_split: false`. See [`source: energy`](Options#source-energy-v220).
 - A series with a [`when`](Options#when-v220) is shown only while its condition holds. `when_ghost` and `when_strip` work as on the [line chart](Style-Line#showing-a-series-only-while-something-holds-v220); the faint line of hidden readings is drawn on an unstacked chart only.
 
+## Cost, table, summary, History and keyboard (vNEXT+)
+
+- [`cost`](Options#cost-vnext) draws the running total of what the energy cost, in your Home Assistant currency.
+- [`table_toggle`](Options#table_toggle-vnext) adds a Chart | Table switch; [`summary`](Options#summary-and-show_summary-vnext) describes the chart for screen readers; [`point_action`](Options#point_action-vnext) opens the History panel at a tapped reading; and [`keyboard_nav`](Options#keyboard_nav-vnext) reads the values from the keyboard. They work as on the [line chart](Style-Line#cost-table-summary-history-and-keyboard-vnext).
+
 ## Everything else
 
 The period, calendar spans, grouping, source, axes, gridlines, hover and compact layout are the same as on the line chart. See [Line](Style-Line#period-and-source) for each one.

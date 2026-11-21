@@ -218,8 +218,9 @@ zones: true
 | `time` | `times` | A line down the chart at each time: `"07:00"` every day, or `"2026-10-28 07:00"` once; a list, or text with commas |
 | `state` | `entity` (needed), `state`, `shade` | A mark each time the entity changes (or changes to `state`); `shade: true` also shades the stretches while it is in that state |
 | `point` | `at` (`max`, `min`, `last` or `first`), `entity` | A label on that reading of a series (the first series unless `entity` names another) |
+| `calendar` (vNEXT+) | `entity` (needed, a `calendar.*`), `match`, `shade` | The events of a calendar: see [Calendar events](#calendar-events-vnext) |
 
-Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states and the primary colour for points. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`. Since v2.2.0, an entity's state is converted from its own unit to the chart's unit when the two are a known pair (a °F helper on a °C chart lands at the right height; see [unit conversion](Options#unit-conversion-v220)). Numbers you type are never converted.
+Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states, the primary colour for points and purple for calendar events. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`. Since v2.2.0, an entity's state is converted from its own unit to the chart's unit when the two are a known pair (a °F helper on a °C chart lands at the right height; see [unit conversion](Options#unit-conversion-v220)). Numbers you type are never converted.
 
 - Threshold lines widen the value axis, so a target outside the readings' range still shows.
 - Labels for time and state marks run along the top of the plot in two rows. Above 60 marks from one annotation, only the lines are drawn, since the labels would smear together.
@@ -266,6 +267,30 @@ annotations:
 - `history`, `zone` and `severity` are for `line` annotations only.
 
 In the editor: each line annotation has **Follow the entity's history (stepped)** and **Shade** (**Nothing**, **Above the line**, **Below the line**). With a shade chosen, **Shade colours by the line's value (optional bands)** adds the bands.
+
+### Calendar events (vNEXT+)
+
+Marks the events of a Home Assistant calendar on the chart: the bin day, a holiday, a visit.
+
+```yaml
+annotations:
+  - type: calendar
+    entity: calendar.family    # needed: a calendar entity
+    match: bin, dentist        # optional: only events with one of these words in the title
+    label: Away                # optional: one label for every event (default: each event's title)
+    color: amber               # optional (default purple)
+    shade: true                # optional: shade timed events' length too (default false)
+```
+
+- **A timed event** shorter than a day gets a dashed line at its start, labelled with its title.
+- **An all-day event**, or one lasting a day or more, gets a shaded span, labelled at its start (or at the left edge when it began earlier). `shade: true` shades timed events' length too.
+- `match` keeps events whose title contains any of the words, in any case. Put commas between them.
+- The labels share the top two rows with time and state marks, so they don't overlap. Above 60 events, only the lines and spans are drawn.
+- The hover readout lists the events going on at that time, with "All day", the times ("09:00 – 10:30") or the dates, up to three and then "+2 more".
+- Repeating events are marked each time. The events load again when you step to another period or zoom out past what was loaded, and every 10 minutes on a chart that runs to now.
+- If the calendar can't be read, the chart draws without its events.
+
+In the editor: **Add an annotation:** → **Calendar events**, then **Calendar**, **Only events containing (blank for all)** and **Shade each event's length**, with the label and colour.
 
 ## Value labels (v2.0.0+)
 
@@ -534,6 +559,102 @@ legend_toggle: true
 - It works on every chart with the names row: line, area, column, combined, range area, histogram, streamgraph, box plot and candlestick. On the candlestick the candle's own entity can't be hidden.
 
 In the editor: **Tap a name to hide or show it** in the Chart section, under the names and compact options.
+
+## Goal (vNEXT+)
+
+Paces a total against a goal for the day, week, month or year: energy used this month against a budget, or solar against a target.
+
+```yaml
+type: custom:chartdeck-card
+style: line
+entities:
+  - sensor.grid_import_energy
+goal:
+  target: 300          # needed: a number, or an entity whose state is the target
+  period: month        # day, week, month (default) or year
+  direction: below     # below (default): stay under it; above: reach it
+  project: linear      # linear (default): the pace since the start; recent: the pace of late
+```
+
+| Key | Values | Default | Editor |
+| --- | --- | --- | --- |
+| `target` | number or entity | none | **Target** or **Target entity** |
+| `period` | `day`, `week`, `month`, `year` | `month` | **Period** |
+| `direction` | `below`, `above` | `below` | **Good when** (**Staying under the target**, **Reaching the target**) |
+| `project` | `linear`, `recent` | `linear` | **Projection** (**Pace since the start**, **Recent pace**) |
+
+The chart spans the whole calendar period and draws the first entity as its running total from the period's start: how much a meter rose, or a power sensor added up over time. Behind it go the ideal pace, a dashed line from zero at the start to the target at the end, and the target line, labelled "Target 300 kWh". From the latest total a dotted line runs to where the total will end, with its value. A pill in the names row says how that compares: "On pace for 342 kWh · 14% over".
+
+- The projection and the pill are green when the projection is on the right side of the target for `direction`, and red when not.
+- `recent` projects at the pace of the last stretch: 3 hours of a day, 2 days of a week, 7 days of a month or 30 days of a year (or what has passed, when less).
+- The previous and next buttons and `period.offset` still work. A finished period says "Ended at 287 kWh · 4% under" and has no projection.
+- The value axis starts at 0 unless you set `y_min`, and reaches the target and the projection.
+- Only the first entity is paced; any others draw as usual on the same axis. Grouping is ignored while a goal is set, and small multiples don't draw it.
+- When the target entity is unavailable there is no target line and no pill; the total and the projection still draw.
+- The first entity can have `transform: cumulative` with its own reset; any other transform on it is refused, as is the [usual range](#usual-range-for-the-time-of-day-vnext).
+
+In the editor: under the Chart section's folds, **Goal**: **Pace against a goal**, **Target**, **Target entity**, **Period**, **Good when** and **Projection**.
+
+## Usual range for the time of day (vNEXT+)
+
+Shades what is normal for each hour of the day behind the line, from the same entity over the last few weeks, and marks readings outside it.
+
+```yaml
+normal_range: true
+normal_range_days: every_day   # every_day (default) or same_weekday
+normal_range_weeks: 4          # 1 to 12 (default 4)
+normal_range_low: 10           # low percentile (default 10)
+normal_range_high: 90          # high percentile (default 90)
+normal_range_median: true      # dotted median line (default true)
+normal_range_marks: true       # dots on readings outside (default true)
+normal_range_color: amber      # the dots' colour (default amber)
+```
+
+| Option | Default | Editor |
+| --- | --- | --- |
+| `normal_range` | `false` | **Shade the usual range for the time of day** |
+| `normal_range_days` | `every_day` | **Compare with** (**Every day**, **The same weekday**) |
+| `normal_range_weeks` | `4` | **Weeks back** |
+| `normal_range_low` | `10` | **Low percentile** |
+| `normal_range_high` | `90` | **High percentile** |
+| `normal_range_median` | `true` | **Draw the median** |
+| `normal_range_marks` | `true` | **Mark readings outside the range** |
+| `normal_range_color` | `amber` | **Marker colour** |
+
+For each hour of the chart, the band runs from the low to the high percentile of what the entity read at that hour on the days before: every day over `normal_range_weeks` weeks, or only the same weekday. The band is in the series' colour, and a key under the names says what it shows ("Usual range · 10–90 percentile · days back: 28").
+
+- A stretch of readings outside the band gets one dot, at its furthest reading. Hovering it says "Inside: 31.0 °C, above the usual 18.2–21.9 °C".
+- The earlier weeks are read from long-term statistics, an hour at a time. An entity without statistics, or one drawn from an `attribute`, falls back to its history, averaged per hour.
+- An hour of the day keeps its place across a clock change.
+- An hour needs at least three earlier values (or all of them, with fewer days) to have a band.
+- There is no band on a chart longer than 14 days or grouped by day, week or month (grouping by hour is fine).
+- `normal_range_low` must be below `normal_range_high`. One week with the same weekday gives a single value per hour, so the band is a line.
+- The band is worked out from the readings themselves, so it is refused with a `transform`, a `cost` or a `goal`. An entity with `cost: false` on a costed card is fine.
+- With several series, each gets its own band.
+
+In the editor: **Shade the usual range for the time of day** in the Chart section's **Markers and extras**; once it is on, **Compare with**, **Weeks back**, **Low percentile**, **High percentile**, **Draw the median**, **Mark readings outside the range** and **Marker colour**.
+
+## Rolling window (vNEXT+)
+
+`transform: rolling` on an entity draws its mean, median, lowest or highest over a trailing window instead of its readings. On the line chart `transform_raw: true` keeps the readings as a faint line behind it. See [Options](Options#rolling-window-transform-rolling-vnext).
+
+```yaml
+entities:
+  - entity: sensor.office_co2
+    transform: rolling
+    transform_window: 2h
+    transform_raw: true
+```
+
+## Cost, table, summary, History and keyboard (vNEXT+)
+
+These work on the line, area and column charts, and are described on [Options](Options):
+
+- [`cost`](Options#cost-vnext): what the energy cost instead of how much was used; on the line chart, the running total in money.
+- [`summary`](Options#summary-and-show_summary-vnext): a sentence describing the chart for screen readers, and `show_summary` to print it under the chart.
+- [`table_toggle`](Options#table_toggle-vnext): a Chart | Table switch.
+- [`point_action`](Options#point_action-vnext): open the History panel at a tapped reading.
+- [`keyboard_nav`](Options#keyboard_nav-vnext): read the chart's values with the arrow keys.
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 

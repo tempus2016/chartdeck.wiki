@@ -52,7 +52,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `title` | text | none | **Title**, at the top |
-| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (v2.2.0+) | `bar` | **Style** |
+| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (v2.2.0+), `duration_curve`, `state_duration` (vNEXT+) | `bar` | **Style** |
 | `entities` | list | none | **Entities** |
 | `show` | `name`, `value`, `icon`, `target`, `legend` toggles | see below | **Display** |
 | `sort` | `none`, `ascending`, `descending` | `none` | **Display** → Sort |
@@ -67,6 +67,13 @@ Only `type` and `entities` are needed. Everything else has a default.
 | `legend_toggle` | true / false | `false` | **Chart** → Tap a name to hide or show it (v2.2.0+) |
 | `export` | true / false | `false` | **Display** → Export menu (v2.2.0+) |
 | `source: energy` | with `energy_flows` and `energy_split` | none | **Chart** → Readings from → Energy dashboard (v2.2.0+) |
+| `cost` | `price`, `tariff`, `currency`, `split` | none | **Chart** → Cost → Show the cost (vNEXT+) |
+| `summary` | `auto`, `off` or your own text | `auto` | **Chart** → Layout and sharing → Summary for screen readers (vNEXT+) |
+| `show_summary` | true / false | `false` | **Chart** → Layout and sharing → Show the summary under the chart (vNEXT+) |
+| `table_toggle` | true / false | `false` | **Chart** → Layout and sharing → Chart \| Table switch (vNEXT+) |
+| `table_change` | true / false | `true` | **Chart** → Layout and sharing → Table: change from average (vNEXT+) |
+| `point_action` | `action` and `window` | `action: none` | **Chart** → Axes and gridlines → Tapping a point (vNEXT+) |
+| `keyboard_nav` | true / false | `true` | **Chart** → Axes and gridlines → Read values with the keyboard (vNEXT+) |
 
 ### `title`
 
@@ -78,7 +85,7 @@ title: Batteries
 
 ### `style`
 
-Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The v2.2.0 charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (v2.2.0+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (v2.2.0+).
+Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The v2.2.0 charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (v2.2.0+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (v2.2.0+). The vNEXT charts have theirs on [Duration curve](Style-Duration-Curve) and [Time in each state](Style-State-Duration). Also from vNEXT: a [goal](Style-Line#goal-vnext), the [usual range](Style-Line#usual-range-for-the-time-of-day-vnext) and [calendar events](Style-Line#calendar-events-vnext) on the line chart, a [fit line](Style-Scatter#fit-line-and-now-ring-vnext) on the scatter chart, and for a tile card a [Chartdeck tile feature](Tile-Feature).
 
 ```yaml
 style: ring
@@ -317,6 +324,134 @@ energy_split: true
 
 Choosing **Energy dashboard** in the editor sets hourly grouping on line, column and area charts, and today as the period on a pie or Sankey with none set. Choosing another source again removes `energy_flows` and `energy_split`.
 
+### `cost` (vNEXT+)
+
+Draws what the energy cost instead of how much was used, on the line, area and column charts.
+
+```yaml
+type: custom:chartdeck-card
+style: column
+group_by: day
+entities:
+  - sensor.grid_import_energy
+cost:
+  price: sensor.electricity_rate   # an entity, or a fixed price per kWh such as 0.24
+  tariff:                          # optional: prices by time of day
+    - { from: "00:30", to: "05:30", price: 0.09, name: Off-peak }
+    - { from: "16:00", to: "19:00", price: 0.32, name: Peak, color: red }
+  currency: GBP                    # optional: Home Assistant's currency when left out
+  split: true                      # column chart: stack each column by tariff band
+```
+
+| Key | Type | Default | Editor |
+| --- | --- | --- | --- |
+| `price` | number or entity | none | **Price entity** or **Price per unit** |
+| `tariff` | list of periods, each with `from`, `to`, `price` and optionally `name` and `color` | none | **Tariff periods** → **Add a tariff period** |
+| `currency` | three-letter code, such as `GBP` or `EUR` | Home Assistant's currency | **Currency** |
+| `split` | true / false | `false` | **Stack each column by tariff band** (column chart, once there is a tariff period) |
+
+- **What is drawn.** The line and area charts draw the running total over the span; the column chart draws each group's cost. The names row shows the total over the span, and the hover readout reads in money ("£4.82", "4,82 €"). The numbers on the value axis stay plain.
+- **How a reading is priced.** A meter (state class `total_increasing` or `total`, or any energy unit) is priced by how much it rose between readings, at the average price between them. A power sensor in W, kW or MW is added up over time, each stretch at the price then. The price is per kWh for energy (a Wh or MWh meter is converted) and per the meter's own unit for anything else, such as m³ of gas.
+- **A price entity** is read from its history, so each reading is priced at what the entity said at the time. Before its first known price the first one is used; while it is unavailable the last known price holds. History only reaches back as far as the recorder keeps it (10 days by default); before that the first known price is used. Negative prices lower the cost.
+- **Pence and cents.** A price entity's unit sets its scale. Prices in pence or cents (`p/kWh`, `GBp/kWh`, `ct/kWh`, `c/kWh`, `¢/kWh`, `öre/kWh`) are read as hundredths of the currency, so a 30 p/kWh rate costs £0.30 a kWh. A price per MWh is read as a thousandth per kWh. Prices you type are in the currency per kWh.
+- **Currency.** The cost is shown in `currency` when you set it, otherwise in Home Assistant's own currency (from its general settings). A price entity's unit never changes it. Money uses the currency's own decimals (2, or 0 for yen) unless `decimals` is set.
+- **Tariff periods** run from `from` to `to` every day in Home Assistant's time zone, past midnight when `to` is earlier (`"23:00"` to `"07:00"`), and follow clock changes. Where two overlap, the first one listed wins. Times no period covers take `price`; with no `price`, they have none. `name` and `color` are for the split columns' key; a period without a name is named by its price, and the time outside every period is "Standard".
+- **`split: true`** stacks each column by tariff band, with a key under the names row and a row per band in the hover readout. It is for the column chart, and draws on a chart that isn't stacked (`stack: none`).
+- **Long-term statistics.** A card reading statistics prices each hour's rise at that hour's average price (a price that changes on the half hour is averaged across the hour). A power sensor's hourly average is taken times the hour. Other series on a costed card that reads statistics also read each hour's rise.
+- **The Energy dashboard.** With `source: energy`, `cost: true` prices each flow at the price set for it in the Energy dashboard's settings.
+- **Per entity**, `cost: false` leaves a series out of the cost (it draws as usual), and `cost: { price: sensor.export_rate }` gives one entity its own keys, each winning over the card's.
+- With no price and no tariff period, the chart says "Set a price or a tariff to show the cost".
+- An entity can't have both `cost` and a `transform`, and the other styles refuse `cost`. The [usual range](Style-Line#usual-range-for-the-time-of-day-vnext) can't be drawn on a costed series.
+
+In the editor: under the Chart section's folds, **Cost**: **Show the cost**, **Price entity**, **Price per unit**, **Currency** and, on a column chart with tariff periods, **Stack each column by tariff band**. Then **Tariff periods**, each with **From**, **To**, **Price**, **Name**, **Colour** and **Remove period**, and **Add a tariff period**. While a cost is set, each entity's options have **Count its cost** and **Its own price entity**.
+
+### `summary` and `show_summary` (vNEXT+)
+
+A history chart describes itself in a sentence or two for screen readers: "Rose from 18.1 °C to 22.0 °C over 6 h. Peak 23.1 °C at 14:10. Now falling."
+
+```yaml
+summary: auto        # auto (default), off, or your own text
+show_summary: true   # also print it under the chart (default false)
+```
+
+- `auto` writes the summary from the readings; `off` leaves it out; any other text is read out as written.
+- A change of less than a tenth of the series' spread reads "Ended about where it started". A peak or a low is named only when it reads differently from the start and the end.
+- "Now rising", "Now falling" or "Now steady" is added while the span runs to now, from the latest value against the value a tenth of the span before it.
+- Times are clock times on a span of a day or less, and dates with times beyond. On a grouped column chart the peak is named by its group ("Wed, 18 Nov"), and there is no "Now …".
+- With several series each one gets its own sentence, after its name. Gaps are skipped, and a series with nothing recorded is left out.
+- Screen readers hear it either way; `show_summary: true` also shows it in small text under the chart.
+- It is on the line, area and column charts. The line chart describes the whole period, also when zoomed in, and small multiples have none.
+
+In the editor: **Summary for screen readers** and **Show the summary under the chart**, in the Chart section's **Layout and sharing**.
+
+### `table_toggle` (vNEXT+)
+
+Adds a **Chart** | **Table** switch at the end of the names row, to show the readings as a table instead of the chart.
+
+```yaml
+style: column
+group_by: day
+table_toggle: true
+table_change: true   # default: a "vs avg" column for each series
+```
+
+- The table has a row per group (or per reading when ungrouped): the time, each series' value and, with `table_change`, how far each value is from that series' average over the span ("+9 %", "−4 %").
+- The average counts each group once; ungrouped, each reading counts for as long as it held. A total for a group still running (today so far) isn't compared and reads "so far".
+- An ungrouped history shows its latest 250 rows, and the caption says so ("Last 24 hours, latest 250 of 812 rows").
+- The table is as tall as the chart and scrolls, with the header row and the time column kept in view. Numbers and times follow your Home Assistant language and number format.
+- Series hidden with [`legend_toggle`](#legend_toggle-v220) stay out of the table. Zoom, forecasts and earlier spans are not in it.
+- The choice of chart or table is remembered per card in the browser.
+- With `header: hidden`, a row with only the switch stays, so the chart can always come back.
+- It works on the line, area and column charts.
+
+In the editor: **Chart | Table switch** in the Chart section's **Layout and sharing**, then **Table: change from average** once it is on.
+
+### `point_action` (vNEXT+)
+
+Opens Home Assistant's History panel at the reading you tap, with every series of the chart.
+
+```yaml
+point_action:
+  action: history   # none (default) or history
+  window: 2h        # how long a stretch to open, centred on the point (default 2h)
+```
+
+- `window` is a number and `s`, `min`, `h` or `d` (`30min`, `2h`, `1d`), at most 31 days. The stretch never runs past now. A grouped reading opens its whole group: a day's column opens that day.
+- **With a mouse**, a click on the chart opens History at the reading nearest the pointer. A drag (to zoom or pan) is not a click, and with zoom on a double-click still resets the zoom.
+- **On a touch screen**, a tap shows the hover readout as before, now with an **Open in History** link. With `tooltip: false`, a tap opens History straight away.
+- Long-term statistics with no entity (from `source: energy`, say) are left out of the link. In small multiples each panel opens its own entity.
+- It is written as an object, like Home Assistant's own actions: `point_action: history` on its own is refused.
+- It works on the line, area and column charts.
+
+In the editor: **Tapping a point** (**Does nothing** or **Opens History there**) and **History window**, in the Chart section's **Axes and gridlines**.
+
+### `keyboard_nav` (vNEXT+)
+
+The line, area and column charts can be read from the keyboard. Each chart is one Tab stop; this is on unless you set `keyboard_nav: false`.
+
+| Key | What it does |
+| --- | --- |
+| ← and → | The reading before or after, in the series in focus (the first press lands on the first series' latest reading) |
+| ↑ and ↓ | The series before or after, at its reading nearest in time |
+| Page Up and Page Down | A tenth of the readings back or on |
+| Home and End | The first or last reading on show |
+| Enter | Opens the series' more-info dialog |
+| Esc | Lets go of the chart |
+
+- The reading in focus gets a ring and the hover readout, and screen readers hear it ("Inside, Fri 20 Nov 14:05: 21.0 °C"). Synced charts follow it, as they follow the pointer.
+- The chart has a focus outline when reached by the keyboard, not when clicked.
+- With zoom on, the keys move only between the readings on show. The overview strip and the reset button keep their own keys.
+- Moving the mouse hides the ring; the next arrow carries on from where the pointer was.
+- Gaps and hidden series are skipped. Keys with Ctrl, Alt or Cmd are left to the browser.
+- The arrows follow the time axis as drawn, so → is later in every language.
+- Small multiples aren't read from the keyboard yet.
+
+```yaml
+keyboard_nav: false
+```
+
+In the editor: **Read values with the keyboard**, in the Chart section's **Axes and gridlines**.
+
 ## Per-entity options
 
 These can be written on the card (applying to every entity) or on one entity (applying to
@@ -325,7 +460,8 @@ just that one). An entity's own value wins.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `attribute` | attribute name | none (the state) | **Entities** → row options → Attribute (per entity only) |
-| `state_map` | state: number pairs | none | **Entities** → row options → States as numbers (per entity only, v2.4.0+) |
+| `state_map` | state: number pairs | none | **Entities** → row options → States as numbers (per entity only, vNEXT+) |
+| `formula` and `vars` | text, and names with an entity each | none | **Entities** → row options → Calculate from other entities (per entity only, vNEXT+) |
 | `name` | text | the entity's friendly name | **Entities** → row options → Name |
 | `icon` | icon, such as `mdi:lock` | the entity's own icon | **Entities** → row options → Icon |
 | `min` | number or entity | `0` | **Limits** → Minimum |
@@ -337,7 +473,8 @@ just that one). An entity's own value wins.
 | `tap_action` | action | `more-info` | **Actions** |
 | `hold_action` | action | `none` | **Actions** |
 | `double_tap_action` | action | `none` | **Actions** |
-| `transform` | `cumulative` or `derivative`, with its own keys | none | **Entities** → row options → Transform (per entity only, v2.2.0+) |
+| `transform` | `cumulative` or `derivative` (v2.2.0+), `rolling` (vNEXT+), with its own keys | none | **Entities** → row options → Transform (per entity only, v2.2.0+) |
+| `cost` | `false`, or its own `cost` keys | the card's `cost` | **Entities** → row options → Count its cost, Its own price entity (per entity only, vNEXT+) |
 | `when` | condition | the card's `when` | **Entities** → row options → Only show this series while… (v2.2.0+) |
 
 At card level the editor shows `unit`, `decimals`, `min`, `max`, `target`, `severity` and the
@@ -345,7 +482,8 @@ three actions. `name` and `icon` are set per entity. Every option in the table w
 places in YAML.
 
 On a single entity, the editor's **Show options** chevron reveals Attribute, States as numbers, Name, Unit, Decimals, Icon,
-Minimum, Maximum, Target, its own Colours and its own three actions.
+Minimum, Maximum, Target, its own Colours and its own three actions. Since vNEXT it also has
+**Calculate from other entities**, for a [formula](#formula-and-vars-vnext).
 
 ### `attribute` (v1.1.0+)
 
@@ -364,7 +502,7 @@ attribute: set `unit` yourself, and the decimals default to how the attribute wa
 (at most 2) until you set `decimals`. When the attribute is missing, the card shows the
 entity's state, so a media player that is off reads "Off".
 
-### `state_map` (v2.4.0+)
+### `state_map` (vNEXT+)
 
 Draws states that are words as numbers, so a heating action, a mode or an enum sensor can be
 charted. Set it per entity. It works on the state, or on the `attribute` when one is set.
@@ -386,6 +524,56 @@ entities:
 - In the editor, **Add state** fills in the entity's current state first, then the other states
   it is known to take (an enum sensor's options, a thermostat's modes or HVAC actions). The first
   state gets 0 and each one after it 100 more, so a two-state pair reads as 0–100 %.
+
+### `formula` and `vars` (vNEXT+)
+
+Works a series out from other entities: the difference between inside and outside, the
+power of two circuits added up, a power times a price. Set it per entity.
+
+```yaml
+entities:
+  - formula: "a - b"
+    vars:
+      a: sensor.lounge_temperature
+      b: sensor.outside_temperature
+    name: Inside less outside
+  - entity: sensor.house_power        # optional: the entity the row opens and takes its icon from
+    formula: "abs(p) / 1000 * c"
+    vars:
+      p: sensor.house_power
+      c: sensor.electricity_price
+    unit: £/h
+```
+
+- **What a formula can use:** numbers, the names in `vars`, `+ - * / ^`, brackets, a minus
+  in front, and `min(…)`, `max(…)`, `abs(…)` and `round(x)` or `round(x, places)`. `^` is
+  worked out first, so `-a^2` is −(a²). Nothing else runs: no templates, no code. A formula
+  is at most 500 characters, with at most 10 names.
+- **Every name needs an entity** in `vars`. Names read the entity's state, not an attribute;
+  `on` and `off` read as 1 and 0, so `power * switch` works.
+- **A gap** when any name has no number (unavailable, unknown), on a division by zero, or
+  when the result isn't a number.
+- **`entity` is optional.** Without it the row opens the first name's entity, takes its icon,
+  and is named by the formula text until you give it a `name`. With it, that entity is used.
+- **Unit:** `unit` when set; otherwise the unit every name shares (two temperatures in °C give
+  °C); otherwise none, as for a power times a price. A unit that converts converts as usual.
+  Decimals: `decimals`, else the entity's when every name shares the unit, else 2.
+- **History** joins each name's history in time, each holding its last value until it
+  changes, so the chart has a point whenever any of them changed. It starts once every name
+  has a reading.
+- **Meters:** when every name is a meter (state class `total_increasing` or `total`), the
+  formula is one too, so `import - export` on a column chart shows the net change per day.
+- **Long-term statistics** are joined hour by hour. That is exact for adding and taking away;
+  for a product it multiplies the hourly averages, which is close but not exact.
+- It works on every style that reads a value (bars, gauges and the rest) and on the history
+  charts, including the badge's sparkline, and a `transform` applies on top. The state
+  timeline, the 24-hour clock's state rings, the climate chart and the wind rose read words or
+  their own attributes, so they ignore it, as does the recent range behind the gauges.
+
+In the editor: each entity's options have **Calculate from other entities**, with a
+**Formula** field and an entity picker for each name the formula uses (**Entity for a**). A
+name you take out of the formula drops its entity. While the formula can't be read, a warning
+under it says why.
 
 ### `name` and `icon`
 
@@ -472,7 +660,7 @@ In the editor, an entity's **Unit** becomes a drop-down of the units its sensor 
 
 ### `transform` (v2.2.0+)
 
-Turns a series into its running total or its rate of change before it is drawn. Set it per entity, in its options; a card-wide `transform` does nothing.
+Turns a series into its running total, its rate of change or (vNEXT+) a rolling statistic before it is drawn. Set it per entity, in its options; a card-wide `transform` does nothing.
 
 #### Running total: `transform: cumulative`
 
@@ -527,15 +715,43 @@ entities:
 - `transform_smoothing` averages each rate with the ones before it (5 = the last five). `transform_smoothing_time` averages over a time window instead, weighted by time: on a meter, `15min` is "how much it rose in the last 15 minutes, per hour". When both are set, the time window is used.
 - On a column or combined chart the rate is averaged per group (not treated as a meter), so `group_by: hour` gives the mean kW of each hour.
 
+#### Rolling window: `transform: rolling` (vNEXT+)
+
+```yaml
+entities:
+  - entity: sensor.office_co2
+    transform: rolling
+    transform_window: 2h     # needed: s, min, h or d, up to 7 days
+    transform_stat: mean     # mean (default), median, min or max
+    transform_raw: true      # line chart: the readings faint behind it (default false)
+```
+
+| Key | Values | Default | Editor |
+| --- | --- | --- | --- |
+| `transform` | `rolling` | none | **Transform** → Rolling window |
+| `transform_window` | a time up to 7 days: a number then `s`, `min`, `h` or `d` (`30min`, `2h`, `1d`) | none (needed) | **Window** |
+| `transform_stat` | `mean`, `median`, `min`, `max` | `mean` | **Show** (**Mean**, **Median**, **Lowest**, **Highest**) |
+| `transform_raw` | true / false | `false` | **Keep the readings faint behind it** |
+
+Draws, at each moment, the mean, median, lowest or highest reading over the window before it, so a CO₂ sensor that jumps about reads as a calm trend, or a 24 h rolling highest carries the day's peak along.
+
+- **The window trails:** the value at 14:00 with `2h` covers 12:00 to 14:00. The chart loads a window's worth of history before its start, so its left edge already has a full window behind it.
+- **Weighted by time:** a reading holds until the next one, so a value that held for an hour counts sixty times one that held for a minute. The median is the value the readings were below half of the time. Lowest and highest take every value that held at any moment of the window.
+- **Gaps** are left out of the window. The rolling series is a gap only where the whole window is.
+- **`transform_raw: true`** draws the readings themselves as a thin faint line behind the rolling one, on the line chart.
+- The names row and hover readout show the rolling value.
+- One transform per entity, so a rolling window can't sit on top of a rate of change (which has its own smoothing).
+- The box plot, candlestick and the 24-hour clock's number rings apply it too, without loading the window early, so their first window is shorter.
+
 #### Where transforms apply
 
-The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick and 24-hour clock charts. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
+The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick and 24-hour clock charts, and (vNEXT+) the duration curve. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
 
 The climate chart and the wind rose don't apply transforms and the editor doesn't offer them; a `transform` left in the YAML after switching style is ignored.
 
 When an entity also converts its unit, the conversion comes first and the transform works on the converted readings. A `when` condition is applied before the transform too.
 
-In the editor: each entity's options have **Transform** (**None (readings as they are)**, **Running total** or **Rate of change**). While any entity uses one, its keys appear: **Running total starts again** and the billing day, or **Rate per**, **Smooth over readings** and **Smooth over time**.
+In the editor: each entity's options have **Transform** (**None (readings as they are)**, **Running total**, **Rate of change** or, since vNEXT, **Rolling window**). While any entity uses one, its keys appear: **Running total starts again** and the billing day, or **Rate per**, **Smooth over readings** and **Smooth over time**, or **Window**, **Show** and **Keep the readings faint behind it**.
 
 ### `severity`
 

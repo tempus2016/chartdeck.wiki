@@ -50,6 +50,23 @@ Hovering or touching the chart picks the nearest dot and shows its time and both
 
 In the editor: **Along the bottom**, **Dot size (px)**, **Jitter (px)**, **Lowest value across**, **Highest value across** and **Labels along the bottom**. Each entity has a **Dot colour**.
 
+## Fit line and now ring (vNEXT+)
+
+```yaml
+fit: linear        # none (default) or linear
+now_point: true    # a ring where the entities are now (default false)
+```
+
+- `fit: linear` draws a straight line of best fit (least squares) through each series' dots, in its colour. A row under the chart gives its slope and how well it fits: "−0.21 kW per °C · R² 0.93", with the series' name in front when there are several. When the entity along the bottom has no unit it reads "Slope −0.21 kW".
+- The slope is shown to two significant figures, in the units shown on the axes.
+- The line is fitted to every pair of readings, also when there are too many to draw them all, and never to the jittered positions. It only runs across the range of the readings it was fitted to.
+- A series with fewer than two readings, or with every reading at the same place across, gets no line.
+- `now_point: true` puts a ring labelled "Now" where the entities are now: the first entity's state across, each other entity's state up the side. It shows only on a span that reaches now, and not while either entity is unavailable.
+- The slope and R² are also read out by screen readers.
+- Both are for the scatter chart against an entity. With `against: time`, and on the [bubble](Style-Bubble) chart, they are ignored.
+
+In the editor: **Fit line** (**None** or **Straight line (least squares)**) and **Ring where they are now**, in the Chart section. They are hidden while **Along the bottom** is **Time**.
+
 ## Missing entities
 
 With fewer entities than the chart needs, it shows a message saying what to add. A missing or unavailable entity just has no dots.

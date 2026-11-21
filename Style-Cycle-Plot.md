@@ -63,4 +63,4 @@ The source and the previous and next buttons work as on the line chart. See [Lin
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
-Previous: [Strip plot](Style-Strip-Plot) · [All styles](Styles)
+Previous: [Strip plot](Style-Strip-Plot) · Next: [Duration curve](Style-Duration-Curve) · [All styles](Styles)
