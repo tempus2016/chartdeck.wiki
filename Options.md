@@ -745,7 +745,7 @@ Draws, at each moment, the mean, median, lowest or highest reading over the wind
 
 #### Where transforms apply
 
-The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick and 24-hour clock charts, and (vNEXT+) the duration curve. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
+The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick, 24-hour clock, spiral, strip plot and cycle plot charts, and (vNEXT+) the duration curve. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
 
 The climate chart and the wind rose don't apply transforms and the editor doesn't offer them; a `transform` left in the YAML after switching style is ignored.
 
