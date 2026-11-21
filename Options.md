@@ -52,7 +52,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `title` | text | none | **Title**, at the top |
-| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (v2.2.0+), `duration_curve`, `state_duration` (vNEXT+) | `bar` | **Style** |
+| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (v2.2.0+), `duration_curve`, `state_duration` (v2.4.0+) | `bar` | **Style** |
 | `entities` | list | none | **Entities** |
 | `show` | `name`, `value`, `icon`, `target`, `legend` toggles | see below | **Display** |
 | `sort` | `none`, `ascending`, `descending` | `none` | **Display** → Sort |
@@ -67,13 +67,13 @@ Only `type` and `entities` are needed. Everything else has a default.
 | `legend_toggle` | true / false | `false` | **Chart** → Tap a name to hide or show it (v2.2.0+) |
 | `export` | true / false | `false` | **Display** → Export menu (v2.2.0+) |
 | `source: energy` | with `energy_flows` and `energy_split` | none | **Chart** → Readings from → Energy dashboard (v2.2.0+) |
-| `cost` | `price`, `tariff`, `currency`, `split` | none | **Chart** → Cost → Show the cost (vNEXT+) |
-| `summary` | `auto`, `off` or your own text | `auto` | **Chart** → Layout and sharing → Summary for screen readers (vNEXT+) |
-| `show_summary` | true / false | `false` | **Chart** → Layout and sharing → Show the summary under the chart (vNEXT+) |
-| `table_toggle` | true / false | `false` | **Chart** → Layout and sharing → Chart \| Table switch (vNEXT+) |
-| `table_change` | true / false | `true` | **Chart** → Layout and sharing → Table: change from average (vNEXT+) |
-| `point_action` | `action` and `window` | `action: none` | **Chart** → Axes and gridlines → Tapping a point (vNEXT+) |
-| `keyboard_nav` | true / false | `true` | **Chart** → Axes and gridlines → Read values with the keyboard (vNEXT+) |
+| `cost` | `price`, `tariff`, `currency`, `split` | none | **Chart** → Cost → Show the cost (v2.4.0+) |
+| `summary` | `auto`, `off` or your own text | `auto` | **Chart** → Layout and sharing → Summary for screen readers (v2.4.0+) |
+| `show_summary` | true / false | `false` | **Chart** → Layout and sharing → Show the summary under the chart (v2.4.0+) |
+| `table_toggle` | true / false | `false` | **Chart** → Layout and sharing → Chart \| Table switch (v2.4.0+) |
+| `table_change` | true / false | `true` | **Chart** → Layout and sharing → Table: change from average (v2.4.0+) |
+| `point_action` | `action` and `window` | `action: none` | **Chart** → Axes and gridlines → Tapping a point (v2.4.0+) |
+| `keyboard_nav` | true / false | `true` | **Chart** → Axes and gridlines → Read values with the keyboard (v2.4.0+) |
 
 ### `title`
 
@@ -85,7 +85,7 @@ title: Batteries
 
 ### `style`
 
-Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The v2.2.0 charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (v2.2.0+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (v2.2.0+). The vNEXT charts have theirs on [Duration curve](Style-Duration-Curve) and [Time in each state](Style-State-Duration). Also from vNEXT: a [goal](Style-Line#goal-vnext), the [usual range](Style-Line#usual-range-for-the-time-of-day-vnext) and [calendar events](Style-Line#calendar-events-vnext) on the line chart, a [fit line](Style-Scatter#fit-line-and-now-ring-vnext) on the scatter chart, and for a tile card a [Chartdeck tile feature](Tile-Feature).
+Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The v2.2.0 charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (v2.2.0+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (v2.2.0+). The v2.4.0 charts have theirs on [Duration curve](Style-Duration-Curve) and [Time in each state](Style-State-Duration). Also from v2.4.0: a [goal](Style-Line#goal-v240), the [usual range](Style-Line#usual-range-for-the-time-of-day-v240) and [calendar events](Style-Line#calendar-events-v240) on the line chart, a [fit line](Style-Scatter#fit-line-and-now-ring-v240) on the scatter chart, and for a tile card a [Chartdeck tile feature](Tile-Feature).
 
 ```yaml
 style: ring
@@ -324,7 +324,9 @@ energy_split: true
 
 Choosing **Energy dashboard** in the editor sets hourly grouping on line, column and area charts, and today as the period on a pie or Sankey with none set. Choosing another source again removes `energy_flows` and `energy_split`.
 
-### `cost` (vNEXT+)
+### `cost` (v2.4.0+)
+
+![Three cost charts: daily import cost stacked by tariff band (standard, off-peak and peak) with a key under the names; today's running cost from a half-hourly price; and daily cost read from long-term statistics with each column's value printed above it](images/cost.png)
 
 Draws what the energy cost instead of how much was used, on the line, area and column charts.
 
@@ -361,11 +363,13 @@ cost:
 - **The Energy dashboard.** With `source: energy`, `cost: true` prices each flow at the price set for it in the Energy dashboard's settings.
 - **Per entity**, `cost: false` leaves a series out of the cost (it draws as usual), and `cost: { price: sensor.export_rate }` gives one entity its own keys, each winning over the card's.
 - With no price and no tariff period, the chart says "Set a price or a tariff to show the cost".
-- An entity can't have both `cost` and a `transform`, and the other styles refuse `cost`. The [usual range](Style-Line#usual-range-for-the-time-of-day-vnext) can't be drawn on a costed series.
+- An entity can't have both `cost` and a `transform`, and the other styles refuse `cost`. The [usual range](Style-Line#usual-range-for-the-time-of-day-v240) can't be drawn on a costed series.
 
 In the editor: under the Chart section's folds, **Cost**: **Show the cost**, **Price entity**, **Price per unit**, **Currency** and, on a column chart with tariff periods, **Stack each column by tariff band**. Then **Tariff periods**, each with **From**, **To**, **Price**, **Name**, **Colour** and **Remove period**, and **Add a tariff period**. While a cost is set, each entity's options have **Count its cost** and **Its own price entity**.
 
-### `summary` and `show_summary` (vNEXT+)
+### `summary` and `show_summary` (v2.4.0+)
+
+![Charts with their summary printed under them: a line that fell from 18.9 to 17.8 °C over 24 hours with its peak and "Now falling"; a two-series area chart with a sentence per series; a compact column chart named by day; and a chart with its own text](images/chart-summary.png)
 
 A history chart describes itself in a sentence or two for screen readers: "Rose from 18.1 °C to 22.0 °C over 6 h. Peak 23.1 °C at 14:10. Now falling."
 
@@ -384,7 +388,9 @@ show_summary: true   # also print it under the chart (default false)
 
 In the editor: **Summary for screen readers** and **Show the summary under the chart**, in the Chart section's **Layout and sharing**.
 
-### `table_toggle` (vNEXT+)
+### `table_toggle` (v2.4.0+)
+
+![Charts switched to tables: a line chart of two rooms as hourly rows with each value and its change from the average; daily import as rows by day; and a minute-by-minute table, with a line and a column chart below left on Chart](images/table-view.png)
 
 Adds a **Chart** | **Table** switch at the end of the names row, to show the readings as a table instead of the chart.
 
@@ -406,7 +412,9 @@ table_change: true   # default: a "vs avg" column for each series
 
 In the editor: **Chart | Table switch** in the Chart section's **Layout and sharing**, then **Table: change from average** once it is on.
 
-### `point_action` (vNEXT+)
+### `point_action` (v2.4.0+)
+
+![Hover readouts on a line, a column and an area chart, each ending in an Open in History link under the readings](images/point-action.png)
 
 Opens Home Assistant's History panel at the reading you tap, with every series of the chart.
 
@@ -425,7 +433,9 @@ point_action:
 
 In the editor: **Tapping a point** (**Does nothing** or **Opens History there**) and **History window**, in the Chart section's **Axes and gridlines**.
 
-### `keyboard_nav` (vNEXT+)
+### `keyboard_nav` (v2.4.0+)
+
+![A line chart of two rooms reached by the keyboard: a focus outline round the plot, a ring on the hall's latest reading and the hover readout showing both values; a column and a stacked area chart below](images/keyboard-nav.png)
 
 The line, area and column charts can be read from the keyboard. Each chart is one Tab stop; this is on unless you set `keyboard_nav: false`.
 
@@ -460,8 +470,8 @@ just that one). An entity's own value wins.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `attribute` | attribute name | none (the state) | **Entities** → row options → Attribute (per entity only) |
-| `state_map` | state: number pairs | none | **Entities** → row options → States as numbers (per entity only, vNEXT+) |
-| `formula` and `vars` | text, and names with an entity each | none | **Entities** → row options → Calculate from other entities (per entity only, vNEXT+) |
+| `state_map` | state: number pairs | none | **Entities** → row options → States as numbers (per entity only, v2.4.0+) |
+| `formula` and `vars` | text, and names with an entity each | none | **Entities** → row options → Calculate from other entities (per entity only, v2.4.0+) |
 | `name` | text | the entity's friendly name | **Entities** → row options → Name |
 | `icon` | icon, such as `mdi:lock` | the entity's own icon | **Entities** → row options → Icon |
 | `min` | number or entity | `0` | **Limits** → Minimum |
@@ -473,8 +483,8 @@ just that one). An entity's own value wins.
 | `tap_action` | action | `more-info` | **Actions** |
 | `hold_action` | action | `none` | **Actions** |
 | `double_tap_action` | action | `none` | **Actions** |
-| `transform` | `cumulative` or `derivative` (v2.2.0+), `rolling` (vNEXT+), with its own keys | none | **Entities** → row options → Transform (per entity only, v2.2.0+) |
-| `cost` | `false`, or its own `cost` keys | the card's `cost` | **Entities** → row options → Count its cost, Its own price entity (per entity only, vNEXT+) |
+| `transform` | `cumulative` or `derivative` (v2.2.0+), `rolling` (v2.4.0+), with its own keys | none | **Entities** → row options → Transform (per entity only, v2.2.0+) |
+| `cost` | `false`, or its own `cost` keys | the card's `cost` | **Entities** → row options → Count its cost, Its own price entity (per entity only, v2.4.0+) |
 | `when` | condition | the card's `when` | **Entities** → row options → Only show this series while… (v2.2.0+) |
 
 At card level the editor shows `unit`, `decimals`, `min`, `max`, `target`, `severity` and the
@@ -482,8 +492,8 @@ three actions. `name` and `icon` are set per entity. Every option in the table w
 places in YAML.
 
 On a single entity, the editor's **Show options** chevron reveals Attribute, States as numbers, Name, Unit, Decimals, Icon,
-Minimum, Maximum, Target, its own Colours and its own three actions. Since vNEXT it also has
-**Calculate from other entities**, for a [formula](#formula-and-vars-vnext).
+Minimum, Maximum, Target, its own Colours and its own three actions. Since v2.4.0 it also has
+**Calculate from other entities**, for a [formula](#formula-and-vars-v240).
 
 ### `attribute` (v1.1.0+)
 
@@ -502,7 +512,9 @@ attribute: set `unit` yourself, and the decimals default to how the attribute wa
 (at most 2) until you set `decimals`. When the attribute is missing, the card shows the
 entity's state, so a media player that is off reads "Off".
 
-### `state_map` (vNEXT+)
+### `state_map` (v2.4.0+)
+
+![A step line of a hall thermostat's heating over the last 24 hours, at 100 while heating, 20 while idle and 0 while off, and a bar of the same entity reading "Idle"](images/state-map.png)
 
 Draws states that are words as numbers, so a heating action, a mode or an enum sensor can be
 charted. Set it per entity. It works on the state, or on the `attribute` when one is set.
@@ -525,7 +537,9 @@ entities:
   it is known to take (an enum sensor's options, a thermostat's modes or HVAC actions). The first
   state gets 0 and each one after it 100 more, so a two-state pair reads as 0–100 %.
 
-### `formula` and `vars` (vNEXT+)
+### `formula` and `vars` (v2.4.0+)
+
+![Three formula charts: lounge and outdoor temperature with their difference as a dashed third line; the hourly cost of power times price; and the hourly mean difference between two rooms as columns, followed by bars from a formula's current value, one of them unavailable](images/formula.png)
 
 Works a series out from other entities: the difference between inside and outside, the
 power of two circuits added up, a power times a price. Set it per entity.
@@ -660,7 +674,7 @@ In the editor, an entity's **Unit** becomes a drop-down of the units its sensor 
 
 ### `transform` (v2.2.0+)
 
-Turns a series into its running total, its rate of change or (vNEXT+) a rolling statistic before it is drawn. Set it per entity, in its options; a card-wide `transform` does nothing.
+Turns a series into its running total, its rate of change or (v2.4.0+) a rolling statistic before it is drawn. Set it per entity, in its options; a card-wide `transform` does nothing.
 
 #### Running total: `transform: cumulative`
 
@@ -715,7 +729,9 @@ entities:
 - `transform_smoothing` averages each rate with the ones before it (5 = the last five). `transform_smoothing_time` averages over a time window instead, weighted by time: on a meter, `15min` is "how much it rose in the last 15 minutes, per hour". When both are set, the time window is used.
 - On a column or combined chart the rate is averaged per group (not treated as a meter), so `group_by: hour` gives the mean kW of each hour.
 
-#### Rolling window: `transform: rolling` (vNEXT+)
+#### Rolling window: `transform: rolling` (v2.4.0+)
+
+![Four rolling-window charts: an office CO2 sensor's two-hour rolling mean with the readings faint behind it; mean, median, lowest and highest over six hours as four lines; a rolling mean broken where the readings have a gap; and columns of a three-hour rolling highest](images/transform-rolling.png)
 
 ```yaml
 entities:
@@ -745,13 +761,13 @@ Draws, at each moment, the mean, median, lowest or highest reading over the wind
 
 #### Where transforms apply
 
-The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick, 24-hour clock, spiral, strip plot and cycle plot charts, and (vNEXT+) the duration curve. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
+The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick, 24-hour clock, spiral, strip plot and cycle plot charts, and (v2.4.0+) the duration curve. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
 
 The climate chart and the wind rose don't apply transforms and the editor doesn't offer them; a `transform` left in the YAML after switching style is ignored.
 
 When an entity also converts its unit, the conversion comes first and the transform works on the converted readings. A `when` condition is applied before the transform too.
 
-In the editor: each entity's options have **Transform** (**None (readings as they are)**, **Running total**, **Rate of change** or, since vNEXT, **Rolling window**). While any entity uses one, its keys appear: **Running total starts again** and the billing day, or **Rate per**, **Smooth over readings** and **Smooth over time**, or **Window**, **Show** and **Keep the readings faint behind it**.
+In the editor: each entity's options have **Transform** (**None (readings as they are)**, **Running total**, **Rate of change** or, since v2.4.0, **Rolling window**). While any entity uses one, its keys appear: **Running total starts again** and the billing day, or **Rate per**, **Smooth over readings** and **Smooth over time**, or **Window**, **Show** and **Keep the readings faint behind it**.
 
 ### `severity`
 

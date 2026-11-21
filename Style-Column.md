@@ -111,7 +111,9 @@ stack: normal
 
 In the editor: **Readings from** → **Energy dashboard** in the Chart section, then **Energy flows** and **Export and battery charging below the axis**.
 
-## Cost (vNEXT+)
+## Cost (v2.4.0+)
+
+![Three cost charts: daily import cost stacked by tariff band (standard, off-peak and peak) with a key under the names; today's running cost from a half-hourly price; and daily cost read from long-term statistics with each column's value printed above it](images/cost.png)
 
 ```yaml
 group_by: day
@@ -125,13 +127,13 @@ cost:
   split: true                    # each column stacked by tariff band
 ```
 
-With `cost`, each column shows what that group's energy cost, in your Home Assistant currency. `split: true` stacks each column by tariff band, with a key of the bands under the names and a row for each band in the hover readout. It works on a chart whose entities aren't stacked. Prices, tariffs, pence and the rest are on [Options](Options#cost-vnext).
+With `cost`, each column shows what that group's energy cost, in your Home Assistant currency. `split: true` stacks each column by tariff band, with a key of the bands under the names and a row for each band in the hover readout. It works on a chart whose entities aren't stacked. Prices, tariffs, pence and the rest are on [Options](Options#cost-v240).
 
 In the editor: **Cost** under the Chart section's folds, with **Stack each column by tariff band** once there is a tariff period.
 
-## Table, summary, History and keyboard (vNEXT+)
+## Table, summary, History and keyboard (v2.4.0+)
 
-As on the line chart, a column chart can switch to a [table](Options#table_toggle-vnext) of its groups, describe itself for [screen readers](Options#summary-and-show_summary-vnext), open the [History panel](Options#point_action-vnext) at a tapped column (a grouped column opens its whole group), and be read [from the keyboard](Options#keyboard_nav-vnext).
+As on the line chart, a column chart can switch to a [table](Options#table_toggle-v240) of its groups, describe itself for [screen readers](Options#summary-and-show_summary-v240), open the [History panel](Options#point_action-v240) at a tapped column (a grouped column opens its whole group), and be read [from the keyboard](Options#keyboard_nav-v240).
 
 ## Everything else
 

@@ -218,7 +218,7 @@ zones: true
 | `time` | `times` | A line down the chart at each time: `"07:00"` every day, or `"2026-10-28 07:00"` once; a list, or text with commas |
 | `state` | `entity` (needed), `state`, `shade` | A mark each time the entity changes (or changes to `state`); `shade: true` also shades the stretches while it is in that state |
 | `point` | `at` (`max`, `min`, `last` or `first`), `entity` | A label on that reading of a series (the first series unless `entity` names another) |
-| `calendar` (vNEXT+) | `entity` (needed, a `calendar.*`), `match`, `shade` | The events of a calendar: see [Calendar events](#calendar-events-vnext) |
+| `calendar` (v2.4.0+) | `entity` (needed, a `calendar.*`), `match`, `shade` | The events of a calendar: see [Calendar events](#calendar-events-v240) |
 
 Every annotation also takes `label` and `color` (a palette name or any CSS colour). Default colours are red for lines, green for bands, grey for times, amber for states, the primary colour for points and purple for calendar events. `value`, `from` and `to` can be a number or an entity id whose state is the number, so a threshold can follow an `input_number`. Since v2.2.0, an entity's state is converted from its own unit to the chart's unit when the two are a known pair (a °F helper on a °C chart lands at the right height; see [unit conversion](Options#unit-conversion-v220)). Numbers you type are never converted.
 
@@ -268,7 +268,9 @@ annotations:
 
 In the editor: each line annotation has **Follow the entity's history (stepped)** and **Shade** (**Nothing**, **Above the line**, **Below the line**). With a shade chosen, **Shade colours by the line's value (optional bands)** adds the bands.
 
-### Calendar events (vNEXT+)
+### Calendar events (v2.4.0+)
+
+![Three line charts with calendar events: a day with a shaded all-day span and dashed lines for the school run and the dentist; a week with a trip and a day off shaded; and a power chart with one timed event shaded and labelled Away](images/line-calendar.png)
 
 Marks the events of a Home Assistant calendar on the chart: the bin day, a holiday, a visit.
 
@@ -560,7 +562,9 @@ legend_toggle: true
 
 In the editor: **Tap a name to hide or show it** in the Chart section, under the names and compact options.
 
-## Goal (vNEXT+)
+## Goal (v2.4.0+)
+
+![Three goal charts: November's import running ahead of a 300 kWh target with a red projection to 378 and "On pace for 378 kWh · 26% over"; a week paced on its recent rate, in green under target; and today's solar against a 5 kWh target to reach](images/line-goal.png)
 
 Paces a total against a goal for the day, week, month or year: energy used this month against a budget, or solar against a target.
 
@@ -591,11 +595,13 @@ The chart spans the whole calendar period and draws the first entity as its runn
 - The value axis starts at 0 unless you set `y_min`, and reaches the target and the projection.
 - Only the first entity is paced; any others draw as usual on the same axis. Grouping is ignored while a goal is set, and small multiples don't draw it.
 - When the target entity is unavailable there is no target line and no pill; the total and the projection still draw.
-- The first entity can have `transform: cumulative` with its own reset; any other transform on it is refused, as is the [usual range](#usual-range-for-the-time-of-day-vnext).
+- The first entity can have `transform: cumulative` with its own reset; any other transform on it is refused, as is the [usual range](#usual-range-for-the-time-of-day-v240).
 
 In the editor: under the Chart section's folds, **Goal**: **Pace against a goal**, **Target**, **Target entity**, **Period**, **Good when** and **Projection**.
 
-## Usual range for the time of day (vNEXT+)
+## Usual range for the time of day (v2.4.0+)
+
+![Three line charts with the usual range shaded behind each line: a temperature with dots on a warm spell above the band; one against the same weekday over eight weeks with a narrower 25 to 75 percentile band; and two series over three days, each with its own band and dots outside it](images/line-normal-range.png)
 
 Shades what is normal for each hour of the day behind the line, from the same entity over the last few weeks, and marks readings outside it.
 
@@ -634,9 +640,11 @@ For each hour of the chart, the band runs from the low to the high percentile of
 
 In the editor: **Shade the usual range for the time of day** in the Chart section's **Markers and extras**; once it is on, **Compare with**, **Weeks back**, **Low percentile**, **High percentile**, **Draw the median**, **Mark readings outside the range** and **Marker colour**.
 
-## Rolling window (vNEXT+)
+## Rolling window (v2.4.0+)
 
-`transform: rolling` on an entity draws its mean, median, lowest or highest over a trailing window instead of its readings. On the line chart `transform_raw: true` keeps the readings as a faint line behind it. See [Options](Options#rolling-window-transform-rolling-vnext).
+![Four rolling-window charts: an office CO2 sensor's two-hour rolling mean with the readings faint behind it; mean, median, lowest and highest over six hours as four lines; a rolling mean broken where the readings have a gap; and columns of a three-hour rolling highest](images/transform-rolling.png)
+
+`transform: rolling` on an entity draws its mean, median, lowest or highest over a trailing window instead of its readings. On the line chart `transform_raw: true` keeps the readings as a faint line behind it. See [Options](Options#rolling-window-transform-rolling-v240).
 
 ```yaml
 entities:
@@ -646,15 +654,15 @@ entities:
     transform_raw: true
 ```
 
-## Cost, table, summary, History and keyboard (vNEXT+)
+## Cost, table, summary, History and keyboard (v2.4.0+)
 
 These work on the line, area and column charts, and are described on [Options](Options):
 
-- [`cost`](Options#cost-vnext): what the energy cost instead of how much was used; on the line chart, the running total in money.
-- [`summary`](Options#summary-and-show_summary-vnext): a sentence describing the chart for screen readers, and `show_summary` to print it under the chart.
-- [`table_toggle`](Options#table_toggle-vnext): a Chart | Table switch.
-- [`point_action`](Options#point_action-vnext): open the History panel at a tapped reading.
-- [`keyboard_nav`](Options#keyboard_nav-vnext): read the chart's values with the arrow keys.
+- [`cost`](Options#cost-v240): what the energy cost instead of how much was used; on the line chart, the running total in money.
+- [`summary`](Options#summary-and-show_summary-v240): a sentence describing the chart for screen readers, and `show_summary` to print it under the chart.
+- [`table_toggle`](Options#table_toggle-v240): a Chart | Table switch.
+- [`point_action`](Options#point_action-v240): open the History panel at a tapped reading.
+- [`keyboard_nav`](Options#keyboard_nav-v240): read the chart's values with the arrow keys.
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 

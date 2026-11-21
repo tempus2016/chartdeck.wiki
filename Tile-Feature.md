@@ -1,4 +1,6 @@
-# Tile feature (vNEXT+)
+# Tile feature (v2.4.0+)
+
+![Tile cards with a Chartdeck chart under each: a kettle plug with a filled sparkline of its power, a bedroom temperature as a bar with a target mark, an office as hourly columns and a sparkline, a sparkline with a gap in its history, and an unavailable entity drawn faded](images/tile-feature.png)
 
 A Chartdeck chart for Home Assistant's tile card: a small sparkline, a row of columns or a bar in the strip under the tile, where the tile's own features (a brightness slider, a fan speed) go. It comes with the card; there is nothing more to install.
 

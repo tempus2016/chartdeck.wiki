@@ -50,7 +50,9 @@ Hovering or touching the chart picks the nearest dot and shows its time and both
 
 In the editor: **Along the bottom**, **Dot size (px)**, **Jitter (px)**, **Lowest value across**, **Highest value across** and **Labels along the bottom**. Each entity has a **Dot colour**.
 
-## Fit line and now ring (vNEXT+)
+## Fit line and now ring (v2.4.0+)
+
+![Three scatter charts of heat pump power against outside temperature, each with a straight fit line, a ring labelled Now, and "−0.21 kW per °C · R² 0.93" under the chart; the second adds the kitchen temperature as a second series with its own line](images/scatter-fit.png)
 
 ```yaml
 fit: linear        # none (default) or linear

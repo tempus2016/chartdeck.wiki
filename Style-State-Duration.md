@@ -1,4 +1,6 @@
-# Time in each state (vNEXT+)
+# Time in each state (v2.4.0+)
+
+![Three charts of time in each state: a thermostat's heating, idle and off hours stacked per day with the hours printed on each slice; two entities side by side per day as a share of the time; and today grouped by hour in minutes](images/style-state-duration.png)
 
 How long each entity spent in each state, per hour, day, week or month, as stacked columns: hours of heating a day, time the dishwasher ran, days someone was away. It reads states the way the [state timeline](Style-Timeline) does and groups them the way the [column chart](Style-Column) does.
 

@@ -1,4 +1,6 @@
-# Duration curve (vNEXT+)
+# Duration curve (v2.4.0+)
+
+![Three duration curves: a week of solar output with "Above 2 kW for 9% of the time" marked on the curve; solar and house load as two curves with their marker sentences listed under the chart; and a compact one with the names over the plot](images/style-duration-curve.png)
 
 How long a sensor spent at or above each value. The readings are sorted from highest to lowest, each as wide as the time it held, so the bottom runs from 0 to 100 % of the time and the curve's height at 14 % is the value the sensor was at or above for 14 % of it. It is a history chart like [Line](Style-Line), and shares its period, calendar spans, previous and next buttons, statistics, grouping, axes and compact layout.
 

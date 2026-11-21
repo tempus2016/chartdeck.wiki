@@ -95,9 +95,9 @@ Since v2.3.0 a long list of options folds into sections, the first one open:
   groups and small multiples.
 
 A chart with only a few options, or with options of one kind, keeps them in one list. The
-annotations and **Only show the series while…** sit under the sections. Since vNEXT the line,
+annotations and **Only show the series while…** sit under the sections. Since v2.4.0 the line,
 area and column charts also have **Cost** there, and the line chart **Goal**: see
-[`cost`](Options#cost-vnext) and [Goal](Style-Line#goal-vnext).
+[`cost`](Options#cost-v240) and [Goal](Style-Line#goal-v240).
 
 Instructions that used to sit in brackets after a label now sit under the field as helper
 text: "Zoom and pan", with "Pinch, Ctrl + scroll, or drag." underneath.
