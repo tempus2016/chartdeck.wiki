@@ -60,6 +60,7 @@
   - [Time in each state](Style-State-Duration)
 - [Badge](Badge)
 - [Tile feature](Tile-Feature)
+- [Area section](Area-Section)
 - [Options](Options)
 - [Visual editor](Visual-Editor)
 - [Colour bands](Colour-Bands)
