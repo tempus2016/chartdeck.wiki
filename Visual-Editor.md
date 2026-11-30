@@ -25,6 +25,10 @@ anything:
 - **Colours**: the band preset (`Battery (low is bad)`), the number of bands when they are
   your own (`3 bands`), or `No bands`.
 
+Since v2.6.0, **Limits** and **Colours** add `from device class` while they still hold the
+values the editor filled in for the card's sensors (`10 to 30 · from device class`). See
+[Limits](#limits-from-the-device-class-v260).
+
 A new card with no entities opens on the Entities section.
 
 ## Entities
@@ -50,6 +54,17 @@ styles that draw states, such as the [state timeline](Style-Timeline), never fla
 Below the list, **Also show every entity that matches** and **Leave out** add entities by
 area, floor, label, domain or device class. See [Options](Options#include-and-exclude-v110).
 
+### Matching rules on request (v2.6.0+)
+
+Most cards list their entities by hand, so the matching rules stay out of the way until you
+ask for them. Below the list is an **Add a matching rule** button, with "New devices appear
+without editing the card." under it. Click it and **Also show every entity that matches**
+opens, with a **Leave some out** link below it; that link opens **Leave out**. Each form
+opens with the keyboard focus inside it.
+
+A card whose YAML already has `include` or `exclude` opens with those forms shown. An empty
+`include: {}` doesn't count: the card opens with the button.
+
 ## Style
 
 ![The Style section: the chosen style and what it is for, a notice that grouping by day was turned off, then the styles in groups](images/editor-style.png)
@@ -58,6 +73,28 @@ A picture button for each style, in groups: **Bars**, **Gauges**, **History char
 **Parts of a total**, **Comparisons** and **Distributions**. The highlighted one is in use.
 Bar is the default, so choosing it removes the `style` line from the YAML. See
 [Styles](Styles).
+
+### Search and suggestions (v2.6.0+)
+
+![The Style section for a living room temperature sensor: a search box, Suggested for Living Room Temperature with Arc, Line, Histogram and Trend, then All styles with Bars and Gauges open and the other groups folded](images/style-picker-suggestions.png)
+
+- **Search styles.** The box at the top filters every style by its name or by what it is
+  for, in your language: "temperature" finds the arc, the climate card and the histogram.
+  While you search, every match shows, whichever group it is in. When nothing matches, the
+  section says "No styles match “…”".
+- **Suggested for <entity>.** Above the full list, three or four styles picked for the
+  card's first entity, from its unit, its device class and whether it keeps history, each
+  with a one-line reason ("Matches °C readings", "Draws its history" or what the style is
+  for). A temperature or humidity sensor gets the arc, line, histogram and trend; a battery
+  the battery, bar, ring and line; power the needle, line, heatmap and trend; energy, water
+  and gas the column, line and heatmap; on/off and other states the timeline, state duration
+  and day clock. Charts of history are only offered for an entity that keeps it (a number
+  with a `state_class`, or any state). No entity, no suggestions.
+- **Groups that fold.** Under **All styles** each group has a count and, while folded, the
+  names of its first styles. **Bars**, **Gauges** and the group of the style in use start
+  open; click a group's header to open or fold it. Picking a style opens its group.
+- **Keyboard.** The arrow keys open a folded group as they move into it, so the whole list
+  is still one Tab stop.
 
 Since v2.3.0:
 
@@ -110,6 +147,28 @@ text: "Zoom and pan", with "Pinch, Ctrl + scroll, or drag." underneath.
   whole line, as there is nothing else to enter.
 - **Number** shows a number field.
 - **Entity** shows an entity picker, and the card follows that entity's state.
+
+### From the device class (v2.6.0+)
+
+![The Limits section set to 10 to 30 from device class, with the hint "Picked for temperature sensors", and the Colours section with the Temperature bands](images/class-defaults.png)
+
+Pick an entity on a card that sets none of **Minimum**, **Maximum** and the colour bands,
+and the editor fills all three in for its kind of sensor:
+
+- a **temperature** in °C gets 10 to 30 with the **Temperature** bands (in °F, 50 to 86 with
+  the bands' starts in °F);
+- a **battery** in % gets 0 to 100 with the **Battery (low is bad)** bands.
+
+It happens only when every entity on the card is a sensor of the same one of these device
+classes, shown in the same unit, and only when an entity is added: not when you reorder or
+remove one, and never on a card that already sets a limit or a band. An entity that reads an
+attribute or a formula leaves the card as it is. The starter card that **Add card →
+Chartdeck** offers does the same when its sensors are all of one kind.
+
+While the values are still the filled-in ones, the section says "Picked for temperature
+sensors. Set a number or an entity to change them." The values are ordinary `min`, `max` and
+`severity` in the YAML, so change them like any other. A card written in YAML without them
+still draws from 0 to 100, as before.
 
 A minimum at or above the maximum leaves nothing to fill, and the card shows an error. Since
 v2.3.0 the section says so in plain words above the fields: "The minimum (50) isn't below the
