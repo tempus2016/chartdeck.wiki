@@ -27,7 +27,7 @@ anything:
 
 Since v2.6.0, **Limits** and **Colours** add `from device class` while they still hold the
 values the editor filled in for the card's sensors (`10 to 30 · from device class`). See
-[Limits](#limits-from-the-device-class-v260).
+[Limits](#from-the-device-class-v260).
 
 A new card with no entities opens on the Entities section.
 
