@@ -56,6 +56,14 @@ tick_labels: true
 ghost: 24h
 ```
 
+### Time to full or empty (v2.7.0+)
+
+`eta: true` adds a small line under each value saying when it will be full or empty at its current pace: "Full in 1 hr 38 min", "Empty at 20:05". See [`eta`](Options#eta-v270). In the editor it is **Time to full or empty**, in the **Style** section.
+
+```yaml
+eta: true
+```
+
 Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Ring](Style-Ring) · Next: [Arc](Style-Arc) · [All styles](Styles)

@@ -62,6 +62,14 @@ An unavailable or missing entity draws a dashed, empty outline with its status (
 
 Each tile is the entity's own element, so `tap_action`, `hold_action` and `double_tap_action` work as on the other styles (more-info by default).
 
+## Time to full or empty (v2.7.0+)
+
+`eta: true` adds a small line at the bottom of each battery saying when it will be full or empty at its current pace: "Full in 1 hr 38 min", "Empty around 15 Jan". The arrow takes the battery's colour. See [`eta`](Options#eta-v270). In the editor it is **Time to full or empty**, in the **Style** section.
+
+```yaml
+eta: true
+```
+
 ## Everything else
 
 Batteries fill in from empty when the card appears and move to a new level when it changes. Animation is off when `animate: false` is set or the browser asks for reduced motion.

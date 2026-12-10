@@ -56,6 +56,12 @@ actions — so switching style is one change in the editor (or one `style:` line
 | [Cycle plot](Style-Cycle-Plot) (`cycle_plot`) | The average day for each weekday, side by side | 2.2 |
 | [Duration curve](Style-Duration-Curve) (`duration_curve`) | How long a sensor spent above each value, such as solar output | 2.4 |
 | [Time in each state](Style-State-Duration) (`state_duration`) | How many hours a day each entity spent heating, on or away | 2.4 |
+| [Horizon](Style-Horizon) (`horizon`) | Many sensors' history in little height, shaded by how far each is from a baseline | 2.7 |
+| [Ridgeline](Style-Ridgeline) (`ridgeline`) | How readings were spread each day, or per sensor, as stacked ridges | 2.7 |
+| [Bump](Style-Bump) (`bump`) | Who came first each day, and who moved up or down | 2.7 |
+| [Pareto](Style-Pareto) (`pareto`) | The few that make up most of a total, largest first | 2.7 |
+| [Diverging bars](Style-Diverging-Bars) (`diverging_bars`) | How far each entity is above or below a set point, or two sides back to back | 2.7 |
+| [Circle packing](Style-Circle-Packing) (`circle_packing`) | Power use by floor and room, as circles sized by share | 2.7 |
 
 All the settings are on [Options](Options); the editor is walked through on
 [Visual editor](Visual-Editor).

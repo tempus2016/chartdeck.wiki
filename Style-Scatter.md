@@ -69,6 +69,72 @@ now_point: true    # a ring where the entities are now (default false)
 
 In the editor: **Fit line** (**None** or **Straight line (least squares)**) and **Ring where they are now**, in the Chart section. They are hidden while **Along the bottom** is **Time**.
 
+## Joining the dots (v2.7.0+)
+
+![Two scatter charts of heat pump power against outside temperature, each series' dots joined in time order with the older stretches faint and the newest dot larger, small arrowheads along the path on the first and a kitchen temperature series on the second](images/scatter-connect.png)
+
+```yaml
+connect: true   # join each series' dots in time order (default false)
+arrows: true    # arrowheads along the path, with connect (default false)
+```
+
+- `connect: true` draws a line through each series' dots in the order they were read, so you can follow how the two sensors moved together: a loop for a day that warmed and cooled again, a drift for a slow change.
+- Older stretches fade. The newest dot is larger and at full strength.
+- `arrows: true` adds small arrowheads showing which way time runs: up to 10 per series, on the longer stretches only.
+- The line joins the dots as they are drawn, so `jitter` and the 800-dot limit apply to it too. Each series is joined on its own, in its colour.
+- With one reading there is just the dot.
+- The fit line and the now ring are still drawn on top. With `density: hexbin` the hexagons win, and no line is drawn.
+- Both are for the scatter chart against an entity. With `against: time` they are ignored: a [line chart](Style-Line) already joins readings over time.
+
+In the editor: **Join the dots in time order** and **Arrows showing the way**, under **Ring where they are now**. They are hidden while **Along the bottom** is **Time**.
+
+## Quadrants (v2.7.0+)
+
+![A scatter chart of humidity against temperature split by a dashed line at 19 °C and another at 60 %, the corners named "Cool & damp", "Warm & damp", "Cool & dry" and "Warm & dry", the top two quarters tinted blue and red](images/scatter-quadrants.png)
+
+```yaml
+quadrants:
+  x: 21                          # a number, or an entity id
+  y: input_number.damp_limit
+  labels:
+    top_left: Cool and damp
+    top_right: Warm and damp
+    bottom_left: Cool and dry
+    bottom_right: Warm and dry
+  tint:                          # palette name or CSS colour, per corner
+    top_left: blue
+    top_right: red
+```
+
+- `x` draws a dashed line up the chart at that value across the bottom. `y` draws one across the chart at that value up the side. Each is a number, or an entity whose state is used; the chart redraws when it changes.
+- The axes stretch so both lines show, unless `x_min`, `x_max`, `y_min` or `y_max` fix a range that leaves one out. That line is then not drawn.
+- `labels` names the four corners. Each name sits in its corner of the plot, cut short with "…" when it is long.
+- `tint` shades a quarter faintly. Tints need both lines.
+- An entity that is missing, unavailable or not a number leaves its line out. The corner names still show.
+- With only `x` or only `y`, you get that one line and the names, without tints.
+- Quadrants are for the scatter chart against an entity. With `against: time` they are ignored.
+
+In the editor, under **Markers and extras**: **Quadrants: split at this value across**, **Quadrants: split at this value up the side**, **Top left name**, **Top right name**, **Bottom left name**, **Bottom right name**, and a tint for each corner (**Top left tint** and so on). They are hidden while **Along the bottom** is **Time**.
+
+## Hexagons for many readings (v2.7.0+)
+
+![A scatter chart of 30 days of solar output against irradiance drawn as hexagons, darker where readings crowd together along a rising band, with a key under it running from "Fewer" to "More readings"](images/scatter-hexbin.png)
+
+```yaml
+density: hexbin   # none (default) or hexbin
+hex_size: 10      # hexagon radius in px, 4 to 40 (default 10)
+```
+
+- Thousands of dots on top of each other turn into a blob. `density: hexbin` counts the readings into hexagons instead, and shades each by how many it holds: the fuller, the stronger. A few readings still show.
+- Against an entity, every pair of readings is counted, not just the 800 dots that would be drawn, so the counts are true. Against time, the drawn readings are counted. `jitter` is ignored.
+- Several series each get hexagons in their own colour. The fullest hexagon on the chart has the strongest shade.
+- A key under the chart runs from **Fewer** to **More readings**.
+- Hovering or touching a hexagon shows **Readings: 42** and the range of each value in it (with **When** against time). Where two series share a hexagon, the fuller one is shown.
+- The fit line and the now ring still show over the hexagons. `connect` is turned off.
+- Hexagons at the edge are cut off by the plot.
+
+In the editor: **Draw readings as** (**Dots** or **Hexagons, shaded by how many**) and **Hexagon size (px)**, under **Dot size (px)** and **Jitter (px)**. Unlike the options above, they stay when **Along the bottom** is **Time**.
+
 ## Missing entities
 
 With fewer entities than the chart needs, it shows a message saying what to add. A missing or unavailable entity just has no dots.

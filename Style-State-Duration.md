@@ -61,4 +61,4 @@ The period, calendar spans and previous and next buttons are the same as on the 
 
 Layout: one chart for the whole card. Every shared option is described on the [Options](Options) page.
 
-Previous: [Duration curve](Style-Duration-Curve) · [All styles](Styles)
+Previous: [Duration curve](Style-Duration-Curve) · Next: [Horizon](Style-Horizon) · [All styles](Styles)

@@ -55,6 +55,21 @@ show_percent: true     # the share column in the legend
 
 In the editor: **Shape**, **Colour**, **In the middle**, **Line under the total**, **Space between slices**, **Shade colour**, **Rounded ends**, **Gradient fills** and **Show each share as a percentage**.
 
+## Half circle (v2.7.0+)
+
+![Two half charts of where today's energy came from: a half donut with the slices running from the left over the top to the right and "17.3 kWh today" inside the arch, and a half pie of four sources with a gap between the slices, each with its legend of values and shares](images/pie-half.png)
+
+```yaml
+sweep: half   # full (default) or half
+```
+
+- `sweep: half` draws only the top half of the circle: the slices run from 9 o'clock over the top to 3 o'clock. The chart is about two thirds as tall as the full circle, and a little wider.
+- On a donut the total sits inside the arch, along its flat edge.
+- Gaps, rounded ends, gradients, colours, the legend and the [Energy dashboard](#energy-dashboard-v220) source work as on the full circle.
+- With nothing to draw, the card shows an empty half ring.
+
+In the editor: **Circle** (**Full circle** or **Half circle**), next to **Shape**.
+
 ## Missing, zero and negative values
 
 Only positive numbers become slices. Unavailable, missing, zero and negative entities stay in the legend with a hollow swatch and no share, so nothing silently disappears. With nothing to draw, the card shows an empty ring.

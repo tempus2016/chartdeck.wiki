@@ -40,6 +40,14 @@ To use this style, set `style: bar` (or pick **Bar** in the editor's **Style** s
 - `columns` places rows side by side; the default is one.
 - When `min` is below zero and `max` above it, the bar fills from zero: left for negative values, right for positive ones.
 
+### Time to full or empty (v2.7.0+)
+
+`eta: true` adds a small line under each value saying when it will be full or empty at its current pace: "Full in 1 hr 38 min", "Empty at 20:05". See [`eta`](Options#eta-v270). In the editor it is **Time to full or empty**, in the **Style** section.
+
+```yaml
+eta: true
+```
+
 Layout: one row per entity. Every option is described on the [Options](Options) page.
 
 Next: [Thin](Style-Thin) · [All styles](Styles)

@@ -39,6 +39,14 @@ To use this style, set `style: thin` (or pick **Thin** in the editor's **Style**
 - `severity` with the "Usage (high is bad)" preset suits this style (see [Colour bands](Colour-Bands)).
 - Negative ranges fill from zero, as in the [bar](Style-Bar).
 
+### Time to full or empty (v2.7.0+)
+
+`eta: true` adds a small line under each value saying when it will be full or empty at its current pace: "Full in 1 hr 38 min", "Empty at 20:05". See [`eta`](Options#eta-v270). In the editor it is **Time to full or empty**, in the **Style** section.
+
+```yaml
+eta: true
+```
+
 Layout: one row per entity. Every option is described on the [Options](Options) page.
 
 Previous: [Bar](Style-Bar) · Next: [Segmented](Style-Segmented) · [All styles](Styles)

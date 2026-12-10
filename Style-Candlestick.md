@@ -54,6 +54,20 @@ Hovering or touching a candle shows its period ("Week of 3 Nov" for weeks) with 
 
 In the editor: **One candle per**, **Entities underneath: combine readings with**, **Colour when it rose**, **Colour when it fell** and **Draw the other entities underneath as**. Each entity has a **Colour**.
 
+## OHLC bars (v2.7.0+)
+
+![A chart of two weeks of electricity prices drawn as OHLC bars: for each period a vertical line from the low to the high, a tick to the left at the open and a tick to the right at the close, green where it rose and red where it fell](images/candlestick-ohlc.png)
+
+```yaml
+body: ohlc   # candle (default) or ohlc
+```
+
+- `body: ohlc` draws each period as a bar instead of a candle: a line from the low to the high, a tick to the left at the open, and a tick to the right at the close.
+- The colours, hover readout, strip underneath and everything else are the same as with candles.
+- A period that closed where it opened has both ticks at the same height.
+
+In the editor: **Draw each period as** (**Candles** or **OHLC bars (open left, close right)**), after the period and grouping options and before the colours.
+
 ## Transforms, conditions and units (v2.2.0+)
 
 - A per-entity [`transform`](Options#transform-v220) works on the candle's entity and on the entities underneath: candles of a daily running total, or of a meter's rate. The header then shows the total or the rate.

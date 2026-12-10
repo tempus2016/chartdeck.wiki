@@ -80,6 +80,14 @@ ghost: 24h   # off (default), 24h or 7d
 
 In the editor: **Recent range behind the gauge** in the **Style** section under the style picker, while ring, arc or needle is chosen.
 
+### Time to full or empty (v2.7.0+)
+
+`eta: true` adds a small line under each value saying when it will be full or empty at its current pace: "Full in 1 hr 38 min", "Empty at 20:05". See [`eta`](Options#eta-v270). In the editor it is **Time to full or empty**, in the **Style** section.
+
+```yaml
+eta: true
+```
+
 Layout: tiles, as many per row as fit the card's width. Every option is described on the [Options](Options) page.
 
 Previous: [Tank](Style-Tank) · Next: [Needle](Style-Needle) · [All styles](Styles)

@@ -52,7 +52,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | Option | Type | Default | Editor |
 | --- | --- | --- | --- |
 | `title` | text | none | **Title**, at the top |
-| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (v2.2.0+), `duration_curve`, `state_duration` (v2.4.0+) | `bar` | **Style** |
+| `style` | `bar`, `thin`, `segmented`, `tank`, `ring`, `needle`, `arc`, `line` (v1.2.0+), `area`, `column`, `combined` (v1.3.0+), `pie`, `rings`, `pictograph`, `waffle`, `histogram`, `scatter`, `bubble`, `heatmap`, `box`, `funnel`, `waterfall`, `treemap`, `sunburst`, `icicle`, `radar`, `polar_area`, `grouped_bars`, `bullet`, `lollipop`, `slope`, `dumbbell`, `range_area`, `sparkline`, `streamgraph`, `candlestick`, `violin`, `beeswarm`, `timeline`, `climate`, `sankey`, `wind_rose`, `day_clock`, `trend` (v2.0.0+), `marimekko`, `chord`, `battery`, `spiral`, `strip_plot`, `cycle_plot` (v2.2.0+), `duration_curve`, `state_duration` (v2.4.0+), `horizon`, `ridgeline`, `bump`, `pareto`, `diverging_bars`, `circle_packing` (v2.7.0+) | `bar` | **Style** |
 | `entities` | list | none | **Entities** |
 | `show` | `name`, `value`, `icon`, `target`, `legend` toggles | see below | **Display** |
 | `sort` | `none`, `ascending`, `descending` | `none` | **Display** → Sort |
@@ -74,6 +74,7 @@ Only `type` and `entities` are needed. Everything else has a default.
 | `table_change` | true / false | `true` | **Chart** → Layout and sharing → Table: change from average (v2.4.0+) |
 | `point_action` | `action` and `window` | `action: none` | **Chart** → Axes and gridlines → Tapping a point (v2.4.0+) |
 | `keyboard_nav` | true / false | `true` | **Chart** → Axes and gridlines → Read values with the keyboard (v2.4.0+) |
+| `eta` | true / false, or `rate`, `format`, `target` | off | **Style** → Time to full or empty (v2.7.0+) |
 
 ### `title`
 
@@ -85,7 +86,8 @@ title: Batteries
 
 ### `style`
 
-Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The v2.2.0 charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (v2.2.0+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (v2.2.0+). The v2.4.0 charts have theirs on [Duration curve](Style-Duration-Curve) and [Time in each state](Style-State-Duration). Also from v2.4.0: a [goal](Style-Line#goal-v240), the [usual range](Style-Line#usual-range-for-the-time-of-day-v240) and [calendar events](Style-Line#calendar-events-v240) on the line chart, a [fit line](Style-Scatter#fit-line-and-now-ring-v240) on the scatter chart, and for a tile card a [Chartdeck tile feature](Tile-Feature).
+Which of the [styles](Styles) to draw. Switching style never changes anything else. The history charts have their own options, listed on their pages: [Line](Style-Line) (v1.2.0+), [Area](Style-Area), [Column](Style-Column) and [Combined](Style-Combined) (v1.3.0+). Calendar periods and grouping, shared by all of them, are on the Line page. The parts-of-a-total charts, drawn from current values, have theirs on [Pie and donut](Style-Pie), [Rings](Style-Rings), [Pictograph](Style-Pictograph) and [Waffle](Style-Waffle) (v2.0.0+). The distribution charts, also drawn from history, have theirs on [Histogram](Style-Histogram), [Scatter](Style-Scatter), [Bubble](Style-Bubble), [Heatmap](Style-Heatmap) and [Box plot](Style-Box-Plot) (v2.0.0+). The other 2.0.0 charts have theirs on their own pages: [Funnel](Style-Funnel), [Waterfall](Style-Waterfall), [Treemap](Style-Treemap), [Sunburst and icicle](Style-Sunburst), [Radar](Style-Radar), [Polar area](Style-Polar-Area), [Grouped and stacked bars](Style-Grouped-Bars), [Bullet](Style-Bullet), [Lollipop](Style-Lollipop), [Slope](Style-Slope), [Dumbbell](Style-Dumbbell), [Range area](Style-Range-Area), [Sparkline](Style-Sparkline), [Streamgraph](Style-Streamgraph), [Candlestick](Style-Candlestick), [Violin and raincloud](Style-Violin), [Beeswarm](Style-Beeswarm), [State timeline](Style-Timeline), [Climate](Style-Climate), [Sankey](Style-Sankey), [Wind rose](Style-Wind-Rose), [24-hour clock](Style-Day-Clock), [Trend](Style-Trend). The v2.2.0 charts have theirs on [Marimekko](Style-Marimekko), [Chord](Style-Chord), [Battery grid](Style-Battery), [Spiral](Style-Spiral), [Strip plot](Style-Strip-Plot) and [Cycle plot](Style-Cycle-Plot). Zoom, annotations, value labels, synced charts, small multiples, highest/lowest/average marks and the log scale are line-chart options, on the [Line](Style-Line) page, as are (v2.2.0+) forecasts, anomalies, earlier spans behind the chart and the now line. For the badge row there is also a [Chartdeck badge](Badge) (v2.2.0+). The v2.4.0 charts have theirs on [Duration curve](Style-Duration-Curve) and [Time in each state](Style-State-Duration). Also from v2.4.0: a [goal](Style-Line#goal-v240), the [usual range](Style-Line#usual-range-for-the-time-of-day-v240) and [calendar events](Style-Line#calendar-events-v240) on the line chart, a [fit line](Style-Scatter#fit-line-and-now-ring-v240) on the scatter chart, and for a tile card a [Chartdeck tile feature](Tile-Feature). The v2.7.0 charts have theirs on [Horizon](Style-Horizon), [Ridgeline](Style-Ridgeline), [Bump](Style-Bump), [Pareto](Style-Pareto), [Diverging bars](Style-Diverging-Bars) and [Circle packing](Style-Circle-Packing). Also from v2.7.0: [joined dots](Style-Scatter#joining-the-dots-v270), [quadrants](Style-Scatter#quadrants-v270) and [hexagons](Style-Scatter#hexagons-for-many-readings-v270) on the scatter chart, a [half circle](Style-Pie#half-circle-v270) for the pie, [OHLC bars](Style-Candlestick#ohlc-bars-v270) on the candlestick, and [time to full or empty](#eta-v270) on the bars and gauges.
+
 
 ```yaml
 style: ring
@@ -253,7 +255,7 @@ entities:
 - The chart loads the condition entity's history along with its own and follows its changes live. While that loads the chart says it is loading; if it can't be read, conditional series show nothing (other series draw as usual).
 - An entity of its own with a `when` that is half filled in (no entity yet) doesn't hide the card's. Entities matched by an `include` rule take the card's `when`.
 
-It works on the line, area, column, combined, range area, sparkline, streamgraph, beeswarm, violin, histogram, heatmap, dumbbell, slope, trend, waterfall, state timeline, box plot, candlestick, 24-hour clock and wind rose charts. On the 24-hour clock, time on and switch-ons count only the time the condition held; on the wind rose, direction and speed are each hidden by their own condition, and the rose uses only the time both were kept. The climate chart accepts `when` but doesn't apply it: a thermostat's temperature, set point and heating are one record.
+It works on the line, area, column, combined, range area, sparkline, streamgraph, beeswarm, violin, histogram, heatmap, dumbbell, slope, trend, waterfall, state timeline, box plot, candlestick, 24-hour clock and wind rose charts, and (v2.7.0+) the horizon and ridgeline charts. On the 24-hour clock, time on and switch-ons count only the time the condition held; on the wind rose, direction and speed are each hidden by their own condition, and the rose uses only the time both were kept. The climate chart accepts `when` but doesn't apply it: a thermostat's temperature, set point and heating are one record.
 
 The line and area charts can also draw the hidden readings faintly (`when_ghost`) and a strip showing when each condition held (`when_strip`): see [Line](Style-Line#showing-a-series-only-while-something-holds-v220).
 
@@ -461,6 +463,46 @@ keyboard_nav: false
 ```
 
 In the editor: **Read values with the keyboard**, in the Chart section's **Axes and gridlines**.
+
+### `eta` (v2.7.0+)
+
+![Batteries, bars, a tank and gauges each with a small pill under the value and an up or down arrow: "Full in 3 hr 34 min" and "Empty in 1 hr 50 min" on the batteries, "Full at Fri 1:40 AM" on a bar, "Empty around Feb 17, 2027" on an oil tank, and "Reaches 80 % in 1 hr 42 min" on a gauge](images/eta.png)
+
+On the bar and gauge styles, a small line under each value says when it will be full or empty at its current pace: "Full in 3 hr 28 min", "Empty at 20:05", "Empty around 15 Jan". A phone charging, a tank draining, a battery running down.
+
+```yaml
+eta: true   # on, with the defaults below
+```
+
+Or with options:
+
+```yaml
+eta:
+  rate: 30min    # how far back the pace is measured: s, min, h or d, up to 7 days (default 1h)
+  format: time   # duration (default): "in 1 hr 50 min"; time: "at 14:40"
+  target: 80     # a number or an entity id (default full when rising, empty when falling)
+```
+
+| Key | Values | Default | Editor |
+| --- | --- | --- | --- |
+| `rate` | a time up to 7 days: a number then `s`, `min`, `h` or `d` (`15min`, `1h`, `1d`) | `1h` | **Measure the pace over** |
+| `format` | `duration`, `time` | `duration` | **Show as** |
+| `target` | number or entity id | full or empty | **Level to reach** |
+
+- It works on `bar`, `thin`, `segmented`, `tank`, `battery`, `ring`, `arc` and `needle`. Other styles ignore it.
+- **The pace** is a straight line fitted through the readings of the last `rate`: the one held as it began, every one after, and the value now. One noisy reading moves it little.
+- **Full** is the entity's `max`, and **empty** its `min`. With `target` set, it says when the value reaches that level instead: "Reaches 80 % in 1 hr 38 min". A target at or above `max` reads "Full", at or below `min` "Empty". A target entity is read like a [limit](#min-max-and-target), unit conversion included.
+- `format: duration` says "in" up to two days ahead, then "around" a date. `format: time` says "at" a clock time up to a day ahead (with the weekday when it isn't today), then "around" a date (with the year when it isn't this year). Times follow your language, 12 or 24 hour clock and time zone settings in Home Assistant.
+- Lengths of time read in minutes up to an hour, hours and minutes up to 10 hours, whole hours up to two days, then days. They are rounded up to the minute.
+- **The line is hidden** while the value holds steady (it moved less than half of its last shown decimal over the whole window), while it moves away from the level, once it is there, and when the level is more than a year off. It is also hidden for an unavailable entity, an entity with a [`formula`](#formula-and-vars-v240) or [`state_map`](#state_map-v240), and when `target` is an entity without a number.
+- An arrow shows which way the value is going, in the colour of its current band. Hovering the line shows the pace: "Rising 11 % an hour, over the last 30 min". A slow one (an oil tank), or a `rate` of a day or more, is given per day.
+- Screen readers hear it after the value: "Phone, 18 %, Empty in 1 hr 50 min".
+- The history is loaded once per entity and window, and shared by every card on the page. It is loaded again on the next redraw once a quarter of the window has passed (between 1 and 30 minutes). A new reading counts at once.
+- While any line shows, the card redraws once a minute, so "Full in 12 min" counts down even when the sensor goes quiet.
+- On the bar styles the line sits under each bar. On tanks, batteries and gauges it sits at the bottom of each tile, and wraps onto two lines in a narrow one.
+- Like [`ghost`](Style-Ring#recent-range-behind-the-gauge-v220), `eta` is the card's option: every entity on the card gets it. An entity's own `eta` is ignored.
+
+In the editor: **Time to full or empty**, in the **Style** section under the style picker, while a bar or gauge style is chosen. Switched on, it shows **Measure the pace over** (15 minutes to 7 days, or type your own), **Show as** (**Time left (in 1 hr 50 min)** or **Clock time (at 14:40)**) and **Level to reach** (**Default (Full or empty)**, **Number** or **Entity**).
 
 ## Per-entity options
 
@@ -761,7 +803,7 @@ Draws, at each moment, the mean, median, lowest or highest reading over the wind
 
 #### Where transforms apply
 
-The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick, 24-hour clock, spiral, strip plot and cycle plot charts, and (v2.4.0+) the duration curve. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
+The line, column, area, combined, range area, sparkline, trend, streamgraph, histogram, violin, beeswarm, heatmap, slope, dumbbell, waterfall, scatter, bubble, box plot, candlestick, 24-hour clock, spiral, strip plot and cycle plot charts, (v2.4.0+) the duration curve, and (v2.7.0+) the horizon and ridgeline charts. On the 24-hour clock only number rings are transformed, and a transformed entity is averaged in each slot unless you set `aggregate`. With `source: statistics`, the box plot and candlestick transform the statistics' averages, which is coarse; history is the better source for a rate.
 
 The climate chart and the wind rose don't apply transforms and the editor doesn't offer them; a `transform` left in the YAML after switching style is ignored.
 
